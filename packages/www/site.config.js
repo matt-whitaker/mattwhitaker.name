@@ -17,8 +17,6 @@ export default {
     { href: '/#stack', label: 'Stack' },
     { href: '/#career', label: 'Career' },
     { href: '/#projects', label: 'Projects' },
-    { href: '/#life', label: 'Life' },
-    { href: '/#music', label: 'Music' },
     { href: '/#contact', label: 'Contact' }
   ]
 };
