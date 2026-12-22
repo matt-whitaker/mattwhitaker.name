@@ -156,7 +156,7 @@ html {
   }
 
   .resume-entry__body {
-    --rail-gap: 0.75rem;
+    --rail-gap: 1rem;
     @apply border-l border-resume-divider;
     padding-left: var(--rail-gap);
   }
