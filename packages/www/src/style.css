@@ -6,10 +6,10 @@
   --color-ink: #0b0f19;
   --color-paper: color-mix(in oklab, white, var(--color-accent) 4%);
 
-  /* Resume sub-theme — the sheet's own palette, mirrored from the
-     printed resume (job-search/packages/resume). .resume-sheet rebinds
-     --color-accent to the gold so accent utilities inside it pick the
-     sub-theme up without a second set of class names. */
+  /* Resume sub-theme — palette mirrored from the printed resume
+     (job-search/packages/resume). .resume-body rebinds --color-accent to
+     the gold so accent utilities inside it pick the sub-theme up without
+     a second set of class names. */
   --color-resume-accent: #B59410;
   --color-resume-primary: #2f333d;
   --color-resume-secondary: #5a6070;
@@ -132,37 +132,78 @@ html {
     }
   }
 
-  /* Resume — the sheet is the sub-theme boundary: a white "page" on the
-     tinted paper, with the resume palette scoped inside it. */
-  .resume-sheet {
+  /* Resume — [data-resume-body] is the sub-theme boundary: inside it
+     accent utilities resolve to the resume's gold while the section's
+     own eyebrow/heading above it keep the site accent. */
+  .resume-body {
     --color-accent: var(--color-resume-accent);
     --color-accent-soft: color-mix(in oklab, var(--color-resume-accent), white 22%);
-    @apply rounded-2xl border border-ink/10 bg-white p-8 shadow-sm sm:p-12;
   }
 
   .resume-label {
-    @apply font-display text-xs font-medium uppercase tracking-[0.14em] text-accent;
+    @apply font-display text-xs font-semibold uppercase tracking-[0.14em] text-accent;
   }
 
-  .resume-rule {
-    @apply mt-1 mb-3 h-px w-full border-none bg-resume-divider;
+  /* Timeline: each entry is a date column beside a rail-bordered body;
+     entries butt together (no gap) so the rails read as one line, with
+     the spacing carried by the body's bottom padding. */
+  .resume-timeline {
+    @apply mt-6 flex flex-col;
   }
 
-  .resume-chip {
-    @apply rounded-full border border-accent px-3 py-1 text-sm text-resume-primary;
+  .resume-entry {
+    @apply grid gap-2 md:grid-cols-[9rem_1fr] md:gap-10;
+  }
+
+  .resume-entry__when {
+    @apply text-sm tabular-nums text-resume-tertiary md:pt-1 md:text-right;
+  }
+
+  .resume-entry__body {
+    @apply relative border-l border-resume-divider pl-6;
+  }
+
+  .resume-timeline .resume-entry__body {
+    @apply pb-10;
+  }
+
+  .resume-timeline .resume-entry:last-child .resume-entry__body {
+    @apply pb-0;
+  }
+
+  .resume-entry__body::before {
+    content: '';
+    @apply absolute top-2 h-2.5 w-2.5 rounded-full bg-accent;
+    left: calc(-0.3125rem - 0.5px);
+  }
+
+  .resume-entry--break .resume-entry__body::before {
+    @apply border border-accent/60 bg-paper;
   }
 
   .resume-highlights {
-    @apply list-disc pl-5 text-sm text-resume-secondary;
+    @apply mt-3 list-disc pl-5 text-sm text-resume-secondary;
   }
 
   .resume-highlights li {
-    @apply mt-1;
+    @apply mt-1.5;
   }
 
   .resume-highlights li::marker {
     color: var(--color-accent);
     font-size: 0.625rem;
+  }
+
+  .resume-chip {
+    @apply inline-flex items-center gap-2 rounded-full border border-accent px-3 py-1 text-sm text-resume-primary;
+  }
+
+  .resume-chip--solid {
+    @apply bg-accent font-semibold text-white transition-colors hover:bg-accent-soft;
+  }
+
+  .resume-chip--link {
+    @apply transition-colors hover:bg-accent/10;
   }
 
   /* Chip — used for content, archive and project tags. */
