@@ -9,6 +9,7 @@ This is the `mattwhitaker.name` monorepo:
 - `packages/www` — the main personal website: a single-page, scroll-driven **Astro** site with Tailwind v4 and GSAP/ScrollTrigger, plus per-project and per-archive detail pages. This is what the rest of this document describes.
 - `packages/blog` — the blog subsite (deployed alongside www at `/blog`; not currently wired into the root build).
 - `packages/core` — shared reusable tools.
+- `packages/resume` — the resume's content as plain JS data (`@mattwhitaker.name/resume`, a workspace www depends on): profile, experience, education, tech, expertise. It mirrors the printed resume maintained in the separate `job-search` repo's `resume` package; refreshing the site's resume means re-exporting that package's strings here, never editing copy in `www`.
 - `packages/assets` — shared static assets (not an npm workspace).
 
 **Everything below is scoped to `packages/www`** — all relative paths (`src/...`, `astro.config.mjs`, etc.) are relative to that package's directory, not the repo root. If a task is actually about the blog or core packages instead, this document doesn't cover them.
@@ -29,13 +30,19 @@ Keep code decluttered — default to no comments. A comment earns its place only
 
 Static output only — no SSR, no client framework islands. GSAP does all client-side work via plain bundled `<script>`s.
 
-- `src/pages/index.astro` assembles the homepage from one component per section (`src/components/`), in scroll order: Hero, Stack, Career, Projects, Archives, Pnw, Emwhit, SocialFooter (with Nav on top).
+- `src/pages/index.astro` assembles the homepage from one component per section (`src/components/`), in scroll order: Hero, Resume, Projects, then Footer (with Nav on top). Stack, Career, Archives, Pnw, Emwhit and SocialFooter (the standalone contact section) are **hidden, not deleted** — their components and `src/motion/*.js` files stay, with the imports/inits commented out in `index.astro` and `main.js`. Re-showing one is uncommenting those lines and adding its nav link back to `site.config.js`.
 - `src/pages/projects/[id].astro` and `src/pages/archives/[id].astro` each build a detail page per entry in their content collection (`getStaticPaths` + `render(entry)`).
 - `src/layouts/Layout.astro` owns the whole document: SEO meta (accepts `title`/`description`/`image` props with homepage defaults; canonical derives from `Astro.url.pathname`), JSON-LD Person schema, favicons/fonts, the FontAwesome kit, and two timing-critical scripts:
   - The **anti-flash script must stay `is:inline`** — it adds `.js-motion` to `<html>` before first paint so CSS can pre-hide the hero (`.js-motion [data-hero-item]` in `style.css`). If Astro bundles/defers it, the hero visibly flashes on load. Keep it in sync with the `gsap.to()` values in `src/motion/hero.js`.
   - `main.js` loads through a normal bundled `<script>` (deferred module) at the end of `<body>`.
 
 `site.config.js` (package root) holds site-wide values: canonical `url`, `description`, contact/social links, the FontAwesome kit URL, fonts, and `navLinks`. Nav links are deliberately root-relative (`/#career`, not `#career`) so they work from detail pages; on the homepage they behave identically.
+
+### The Resume section: a sub-themed sheet
+
+`src/components/Resume.astro` renders the data from `@mattwhitaker.name/resume` as a white "sheet" (`.resume-sheet`) inside the page. The sheet is the **sub-theme boundary**: it rebinds `--color-accent` (and `--color-accent-soft`) to `--color-resume-accent`, so ordinary `text-accent`/`border-accent` utilities inside it render in the resume's gold while the rest of the page keeps the site accent. The resume's own text scale lives in `@theme` as `--color-resume-{primary,secondary,tertiary,ghost,divider}`; the `.resume-*` component classes in `style.css` (`label`, `rule`, `chip`, `highlights`) are the printed resume's patterns adapted to web sizes.
+
+The contact section is folded into the sheet's header: the `<address>` row carries `id="contact"` (the hero's "Get in touch" target) and the click-to-copy email (`data-copy-email`, handled by `motion/contact.js`). It is an `<address>`, not a `<section>`, on purpose — `hash-sync.js` only observes `section[id]`, so `#contact` never claims the URL hash while scrolling. Each block of the sheet is `data-resume-block`, revealed by the shared `card-reveal.js` stagger via `motion/resume.js`.
 
 ### Content collections: Projects and Archives
 
@@ -69,7 +76,7 @@ Changing the site's whole look is meant to be a one-line edit to `--color-accent
 
 **The fluid root lever**: `html { font-size: clamp(...) }` scales from 100% to 125% between 400px and 1536px viewports. Because Tailwind's entire scale (`--spacing`, every `--text-*`, `--container-*`) is rem-based, this one rule grows spacing/type/container-widths together continuously with viewport width, instead of needing `lg:`/`xl:` steps added to every element by hand. Prefer this over adding manual breakpoint variants for pure size growth; breakpoints are still the right tool for genuine layout-mode changes (flex-direction switches, grid column counts).
 
-Reusable multi-property patterns live under `@layer components`, built from `@apply`'d utilities/theme tokens: `.chip`, `.skill-bar__*`, `.career-layer__*`, `.career-focus__*`, `.stack-node__*`/`.stack-hub`, `.emwhit-bar`, and `.rich-text` (the shared markdown-body style for detail pages). One-off layout stays as Tailwind classes inline in the markup. A documented (comment-only — Tailwind can't enforce it) opacity convention sits at the top of the file: `/80` for body copy, `/60` for secondary text, `/50` for footer-only chrome; `/10` for structural borders, `/20` for interactive borders on dark backgrounds.
+Reusable multi-property patterns live under `@layer components`, built from `@apply`'d utilities/theme tokens: `.resume-sheet`/`.resume-*`, `.chip`, `.skill-bar__*`, `.career-layer__*`, `.career-focus__*`, `.stack-node__*`/`.stack-hub`, `.emwhit-bar`, and `.rich-text` (the shared markdown-body style for detail pages). One-off layout stays as Tailwind classes inline in the markup. A documented (comment-only — Tailwind can't enforce it) opacity convention sits at the top of the file: `/80` for body copy, `/60` for secondary text, `/50` for footer-only chrome; `/10` for structural borders, `/20` for interactive borders on dark backgrounds.
 
 Classes toggled from JS (e.g. `text-paper`/`text-ink` in the nav invert) are picked up because Tailwind scans `src/motion/*.js` too — don't build class names by string concatenation or they won't be generated.
 

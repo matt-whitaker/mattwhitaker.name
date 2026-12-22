@@ -1,0 +1,114 @@
+---
+import site from '../../site.config.js';
+import { profile, headings, experience, education, tech, expertise } from '@mattwhitaker.name/resume';
+
+const githubHandle = site.github.replace(/^https?:\/\//, '');
+---
+
+<section id="resume" data-resume class="border-b border-ink/10 px-6 py-24">
+  <div class="mx-auto max-w-5xl">
+    <p class="text-sm font-semibold uppercase tracking-widest text-accent">Resume</p>
+    <h2 class="mt-2 font-display text-4xl font-bold text-ink">the long version</h2>
+    <p class="mt-4 max-w-2xl text-ink/80">
+      Where I've worked and what I built there, in full.
+    </p>
+
+    <article class="resume-sheet mx-auto mt-10 max-w-3xl">
+      <header data-resume-block>
+        <div class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+          <h3 class="font-display text-2xl font-normal text-resume-primary">{profile.name}</h3>
+          <p class="resume-label">{profile.jobtitle}</p>
+        </div>
+        <address
+          id="contact"
+          class="mt-3 flex flex-wrap items-baseline gap-x-5 gap-y-1 text-sm not-italic text-resume-tertiary"
+        >
+          <a
+            href={'mailto:' + profile.email}
+            data-copy-email
+            data-email={profile.email}
+            title="Click to copy"
+            class="font-medium text-resume-primary underline decoration-accent/50 decoration-dotted underline-offset-4 transition-colors hover:text-accent"
+          >
+            <span data-copy-email-label aria-live="polite">{profile.email}</span>
+          </a>
+          <a target="_blank" href={site.linkedin} class="transition-colors hover:text-accent">{profile.linkedin}</a>
+          <a target="_blank" href={site.github} class="transition-colors hover:text-accent">{githubHandle}</a>
+          <span>{profile.location}</span>
+        </address>
+      </header>
+
+      <div data-resume-block class="mt-8">
+        <h4 class="resume-label">{headings.summary}</h4>
+        <hr class="resume-rule" />
+        <p class="text-sm text-resume-secondary">{profile.summary}</p>
+      </div>
+
+      <div data-resume-block class="mt-8">
+        <h4 class="resume-label">{headings.experience}</h4>
+        <hr class="resume-rule" />
+        {experience.map((entry) =>
+          entry.kind === 'break' ? (
+            <article class="mt-5">
+              <div class="flex flex-wrap items-baseline justify-between gap-x-4">
+                <h5 class="font-medium text-resume-tertiary">{entry.name}</h5>
+                <span class="text-sm tabular-nums text-resume-ghost">{entry.start} – {entry.end}</span>
+              </div>
+              <p class="mt-1 text-sm text-resume-ghost">{entry.summary}</p>
+            </article>
+          ) : (
+            <article class="mt-5">
+              <div class="flex flex-wrap items-baseline justify-between gap-x-4">
+                <h5 class="font-medium text-resume-primary">{entry.name}</h5>
+                <span class="text-sm tabular-nums text-resume-tertiary">{entry.start} – {entry.end}</span>
+              </div>
+              <p class="text-sm text-resume-secondary">{entry.title} · {entry.location}</p>
+              <p class="mt-2 text-sm text-resume-secondary">{entry.summary}</p>
+              {entry.highlights.length > 0 && (
+                <ul class="resume-highlights mt-2">
+                  {entry.highlights.map((highlight) => (
+                    <li>{highlight}</li>
+                  ))}
+                </ul>
+              )}
+            </article>
+          ),
+        )}
+      </div>
+
+      <div data-resume-block class="mt-8">
+        <h4 class="resume-label">{headings.education}</h4>
+        <hr class="resume-rule" />
+        {education.map((entry) => (
+          <article class="mt-3 flex flex-wrap items-baseline justify-between gap-x-4">
+            <div>
+              <h5 class="font-medium text-resume-primary">{entry.school}</h5>
+              <p class="text-sm text-resume-secondary">{entry.degree} · {entry.location}</p>
+            </div>
+            <span class="text-sm tabular-nums text-resume-tertiary">{entry.year}</span>
+          </article>
+        ))}
+      </div>
+
+      <div data-resume-block class="mt-8">
+        <h4 class="resume-label">{headings.tech}</h4>
+        <hr class="resume-rule" />
+        <ul class="flex flex-wrap gap-2">
+          {tech.map((item) => (
+            <li class="resume-chip">{item}</li>
+          ))}
+        </ul>
+      </div>
+
+      <div data-resume-block class="mt-8">
+        <h4 class="resume-label">{headings.expertise}</h4>
+        <hr class="resume-rule" />
+        <ul class="flex flex-wrap gap-2">
+          {expertise.map((item) => (
+            <li class="resume-chip">{item}</li>
+          ))}
+        </ul>
+      </div>
+    </article>
+  </div>
+</section>

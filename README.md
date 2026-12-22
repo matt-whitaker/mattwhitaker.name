@@ -7,6 +7,7 @@ My personal landing page and maybe other things.
 | Package | Role |
 |---                                      |--- |
 | [`core`](/packages/core)                | Shared types, helpers, and config |
+| [`resume`](/packages/resume)            | Resume content as plain JS data |
 | [`www`](/packages/www)                  | Personal Landing Page |
 
 ## Stack

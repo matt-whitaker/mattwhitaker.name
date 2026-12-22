@@ -1,0 +1,11 @@
+{
+  "name": "@mattwhitaker.name/resume",
+  "version": "0.0.1",
+  "description": "Resume content as plain data, shared by the sites",
+  "private": true,
+  "type": "module",
+  "main": "index.js",
+  "exports": "./index.js",
+  "author": "Matt Whitaker",
+  "license": "ISC"
+}

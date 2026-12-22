@@ -2,7 +2,7 @@
 import { getCollection, render } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
 import Nav from '../../components/Nav.astro';
-import SocialFooter from '../../components/SocialFooter.astro';
+import Footer from '../../components/Footer.astro';
 
 export async function getStaticPaths() {
   const archives = await getCollection('archives');
@@ -54,5 +54,5 @@ const hrefText = hrefLabel ? hrefLabel : `Visit ${new URL(href).host}`;
     </article>
   </main>
 
-  <SocialFooter />
+  <Footer />
 </Layout>

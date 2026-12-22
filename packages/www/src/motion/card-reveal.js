@@ -1,8 +1,8 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
-// Shared staggered fade/slide-up reveal for card-grid sections
-// (Projects, Archives) as their cards enter the viewport.
+// Shared staggered fade/slide-up reveal for a set of blocks (project and
+// archive cards, resume sections) as each enters the viewport.
 export function initCardGridReveal(selector) {
   const cards = gsap.utils.toArray(selector);
   if (!cards.length) return;

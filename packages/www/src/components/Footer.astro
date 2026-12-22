@@ -1,0 +1,36 @@
+---
+import site from '../../site.config.js';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="border-t border-ink/10 px-6 py-8">
+  <div class="mx-auto flex max-w-5xl flex-col items-center justify-between gap-3 text-sm text-ink/50 sm:flex-row">
+    <p>&copy; {year} Matt Whitaker.</p>
+    <ul class="flex items-center gap-5 text-xl">
+      <li>
+        <a
+          target="_blank"
+          href={site.linkedin}
+          aria-label="Matt Whitaker on LinkedIn"
+          title="LinkedIn"
+          class="text-ink/50 transition-colors hover:text-accent"
+        >
+          <i class="fa-brands fa-linkedin" aria-hidden="true"></i>
+        </a>
+      </li>
+      <li>
+        <a
+          target="_blank"
+          href={site.github}
+          aria-label="Matt Whitaker on GitHub"
+          title="GitHub"
+          class="text-ink/50 transition-colors hover:text-accent"
+        >
+          <i class="fa-brands fa-square-github" aria-hidden="true"></i>
+        </a>
+      </li>
+    </ul>
+    <p>Built with Astro, Tailwind CSS, and GSAP.</p>
+  </div>
+</footer>

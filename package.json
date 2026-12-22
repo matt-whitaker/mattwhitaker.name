@@ -16,6 +16,7 @@
   "author": "Matt Whitaker",
   "license": "ISC",
   "workspaces": [
+    "packages/resume",
     "packages/www"
   ],
   "devDependencies": {

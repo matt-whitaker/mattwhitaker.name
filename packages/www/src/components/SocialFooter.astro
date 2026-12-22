@@ -1,7 +1,6 @@
 ---
 import site from '../../site.config.js';
-
-const year = new Date().getFullYear();
+import Footer from './Footer.astro';
 ---
 
 <section id="contact" data-social class="border-t border-ink/10 px-6 py-24">
@@ -47,9 +46,4 @@ const year = new Date().getFullYear();
   </ul>
 </section>
 
-<footer class="border-t border-ink/10 px-6 py-8">
-  <div class="mx-auto flex max-w-5xl flex-col items-center justify-between gap-2 text-sm text-ink/50 sm:flex-row">
-    <p>&copy; {year} Matt Whitaker.</p>
-    <p>Built with Astro, Tailwind CSS, and GSAP.</p>
-  </div>
-</footer>
+<Footer />

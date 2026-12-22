@@ -14,9 +14,7 @@ export default {
   },
   navLinks: [
     { href: '/#intro', label: 'Intro' },
-    { href: '/#stack', label: 'Stack' },
-    { href: '/#career', label: 'Career' },
-    { href: '/#projects', label: 'Projects' },
-    { href: '/#contact', label: 'Contact' }
+    { href: '/#resume', label: 'Resume' },
+    { href: '/#projects', label: 'Projects' }
   ]
 };
