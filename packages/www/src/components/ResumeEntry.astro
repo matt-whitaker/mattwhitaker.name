@@ -17,11 +17,6 @@ const { mark, wordmark } = entry.logo ?? {};
     },
   ]}
 >
-  {!compact && (
-    <p class="resume-entry__when">
-      {entry.start}{entry.end && ` – ${entry.end}`}
-    </p>
-  )}
   <div class="resume-entry__body">
     <h4 class="resume-entry__name">
       {mark && <Icon name={mark} class="resume-entry__mark" aria-hidden="true" />}
@@ -34,6 +29,11 @@ const { mark, wordmark } = entry.logo ?? {};
         entry.name
       )}
     </h4>
+    {!compact && (
+      <p class="resume-entry__when">
+        {entry.start}{entry.end && ` – ${entry.end}`}
+      </p>
+    )}
     <p class="resume-entry__role">
       {entry.title}{entry.location && ` · ${entry.location}`}
     </p>

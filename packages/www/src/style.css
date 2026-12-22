@@ -151,16 +151,21 @@ html {
     @apply mt-6 flex flex-col;
   }
 
-  .resume-entry {
-    @apply grid gap-2 md:grid-cols-[9rem_1fr] md:gap-10;
-  }
-
-  .resume-entry__when {
-    @apply text-sm tabular-nums text-resume-tertiary md:pt-1 md:text-right;
-  }
-
   .resume-entry__body {
-    @apply relative border-l border-resume-divider pl-6;
+    @apply border-l border-resume-divider pl-6;
+  }
+
+  /* The dot rides the date line, not the entry's top, and is centered
+     on the body's 1px rail: left = padding + half the border + half the
+     dot. */
+  .resume-entry__when {
+    @apply relative mt-0.5 text-sm tabular-nums text-resume-tertiary;
+  }
+
+  .resume-entry__when::before {
+    content: '';
+    @apply absolute top-1/2 h-2.5 w-2.5 -translate-y-1/2 rounded-full bg-accent;
+    left: calc(-1.5rem - 0.5px - 0.3125rem);
   }
 
   .resume-timeline .resume-entry__body {
@@ -171,13 +176,7 @@ html {
     @apply pb-0;
   }
 
-  .resume-entry__body::before {
-    content: '';
-    @apply absolute top-2 h-2.5 w-2.5 rounded-full bg-accent;
-    left: calc(-0.3125rem - 0.5px);
-  }
-
-  .resume-entry--break .resume-entry__body::before {
+  .resume-entry--break .resume-entry__when::before {
     @apply border-2 border-accent bg-paper;
   }
 
@@ -216,20 +215,12 @@ html {
     @apply text-resume-ghost;
   }
 
-  .resume-entry--muted .resume-entry__body::before {
+  .resume-entry--muted .resume-entry__when::before {
     @apply border-resume-ghost;
-  }
-
-  .resume-entry--compact {
-    grid-template-columns: 1fr;
   }
 
   .resume-entry--compact .resume-entry__body {
     @apply border-l-0 pl-0;
-  }
-
-  .resume-entry--compact .resume-entry__body::before {
-    content: none;
   }
 
   /* Collapsed highlights — a native <details>; the summary swaps its
