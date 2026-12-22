@@ -181,10 +181,6 @@ html {
     @apply border-2 border-accent bg-paper;
   }
 
-  .resume-tag {
-    @apply rounded-full bg-accent/10 px-2 py-0.5 text-2xs font-semibold uppercase tracking-[0.14em] text-accent;
-  }
-
   /* Collapsed highlights — a native <details>; the summary swaps its
      label on open via the two spans, no JS. */
   .resume-more {

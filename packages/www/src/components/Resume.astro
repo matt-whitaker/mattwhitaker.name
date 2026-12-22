@@ -24,10 +24,7 @@ import { profile, headings, experience, education, tech, expertise } from '@matt
             <li data-resume-block class:list={['resume-entry', { 'resume-entry--break': entry.kind === 'break' }]}>
               <p class="resume-entry__when">{entry.start} – {entry.end}</p>
               <div class="resume-entry__body">
-                <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
-                  <h4 class="font-display text-lg font-semibold text-resume-primary">{entry.name}</h4>
-                  {entry.kind === 'break' && <span class="resume-tag">intentional</span>}
-                </div>
+                <h4 class="font-display text-lg font-semibold text-resume-primary">{entry.name}</h4>
                 <p class="text-sm text-resume-tertiary">
                   {entry.title}{entry.location && ` · ${entry.location}`}
                 </p>
