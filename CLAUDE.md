@@ -52,7 +52,7 @@ The sitemap is generated at build by `@astrojs/sitemap` (`public/robots.txt` poi
 - Every entry's bullets sit behind a native `<details>` toggle (`.resume-more`), leaving the meta, blurb and skill chips as the scan path. No JS is involved; keep it that way. Entries with no `highlights` render no toggle.
 - **Skills** are chips per entry (`entry.skills`, `.resume-chip--sm`). The data package still exports the flat `tech`/`expertise` lists for the printed resume; the site doesn't render them.
 - **Education** reuses the entry layout.
-- **Contact** closes the section and is where the standalone contact section went. It carries `id="contact"` (the hero's "Get in touch" target) and the click-to-copy email (`data-copy-email`, handled by `motion/contact.js`). It is a `<div>` inside the section, not a `<section>`, on purpose — `hash-sync.js` only observes `section[id]`, so `#contact` never claims the URL hash while scrolling.
+- **Contact** closes the section, **outside** the resume body so it wears the page palette, and is where the standalone contact section went. It carries `id="contact"` (the hero's "Get in touch" target) and the click-to-copy email (`data-copy-email`, handled by `motion/contact.js`). It is a `<div>` inside the section, not a `<section>`, on purpose — `hash-sync.js` only observes `section[id]`, so `#contact` never claims the URL hash while scrolling.
 
 Blocks and entries carry `data-resume-block` for the reveal in `motion/resume.js`, which is currently **switched off** (its import/init commented out in `main.js`).
 
@@ -69,7 +69,7 @@ The design system is the `@theme` block in `src/style.css`: colors, fonts, and a
 
 **The fluid root lever**: `html { font-size: clamp(...) }` scales from 100% to 125% between 400px and 1536px viewports, so spacing, type and container widths grow together with the viewport. Prefer this over adding breakpoint variants for pure size growth; breakpoints are for genuine layout-mode changes (flex-direction switches, grid column counts).
 
-Reusable patterns are component classes in `style.css`: the `.resume-*` family (`label`, `timeline`, `entry__*`, `more`, `highlights`, `chip` and its `--sm`/`--solid`/`--link` variants) and `.rich-text` (the markdown-body style for detail pages). One-off layout stays as utility classes inline in the markup. The opacity convention at the top of the file is the one to follow: `/80` for body copy, `/60` for secondary text, `/50` for footer-only chrome; `/10` for structural borders, `/20` for interactive borders on dark backgrounds. Inside the resume body, prefer the `text-resume-*` scale over ink opacities.
+Reusable patterns are component classes in `style.css`: the `.resume-*` family (`label`, `timeline`, `entry__*`, `more`, `highlights`, `chip` and its `--sm` variant) and `.rich-text` (the markdown-body style for detail pages). One-off layout stays as utility classes inline in the markup. The opacity convention at the top of the file is the one to follow: `/80` for body copy, `/60` for secondary text, `/50` for footer-only chrome; `/10` for structural borders, `/20` for interactive borders on dark backgrounds. Inside the resume body, prefer the `text-resume-*` scale over ink opacities.
 
 ### Motion conventions
 

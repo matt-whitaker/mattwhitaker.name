@@ -54,30 +54,37 @@ import { profile, headings, experience, education } from '@mattwhitaker.name/res
           </div>
         ))}
       </div>
-
-      <div data-resume-block id="contact" class="border-t border-resume-divider pt-10">
-        <h3 class="resume-label">Contact</h3>
-        <p class="mt-4 max-w-2xl text-lg text-resume-secondary">
-          Interested in working together? The fastest way to reach me is email.
-        </p>
-        <address class="mt-6 flex flex-wrap items-center gap-3 not-italic">
-          <a
-            href={'mailto:' + profile.email}
-            data-copy-email
-            data-email={profile.email}
-            title="Click to copy"
-            class="resume-chip resume-chip--solid"
-          >
-            <span data-copy-email-label aria-live="polite">{profile.email}</span>
-          </a>
-          <a target="_blank" href={site.linkedin} class="resume-chip resume-chip--link">
-            <i class="fa-brands fa-linkedin" aria-hidden="true"></i> LinkedIn
-          </a>
-          <a target="_blank" href={site.github} class="resume-chip resume-chip--link">
-            <i class="fa-brands fa-github" aria-hidden="true"></i> GitHub
-          </a>
-        </address>
-      </div>
     </div>
+
+    <div id="contact" class="mt-16 border-t border-ink/10 pt-10">
+      <h2 class="text-sm font-semibold uppercase tracking-widest text-accent">Contact</h2>
+      <p class="mt-4 max-w-2xl text-lg text-ink/80">
+        Interested in working together? The fastest way to reach me is email.
+      </p>
+      <address class="mt-6 flex flex-wrap items-center gap-3 not-italic">
+        <a
+          href={'mailto:' + profile.email}
+          data-copy-email
+          data-email={profile.email}
+          title="Click to copy"
+          class="rounded-full bg-accent px-5 py-2 text-sm font-semibold text-paper transition-colors hover:bg-accent-soft"
+        >
+          <span data-copy-email-label aria-live="polite">{profile.email}</span>
+        </a>
+        <a
+          target="_blank"
+          href={site.linkedin}
+          class="inline-flex items-center gap-2 rounded-full border border-accent/30 px-4 py-2 text-sm font-semibold text-accent transition-colors hover:border-accent hover:bg-accent/5"
+        >
+          <i class="fa-brands fa-linkedin" aria-hidden="true"></i> LinkedIn
+        </a>
+        <a
+          target="_blank"
+          href={site.github}
+          class="inline-flex items-center gap-2 rounded-full border border-accent/30 px-4 py-2 text-sm font-semibold text-accent transition-colors hover:border-accent hover:bg-accent/5"
+        >
+          <i class="fa-brands fa-github" aria-hidden="true"></i> GitHub
+        </a>
+      </address>
   </div>
 </section>
