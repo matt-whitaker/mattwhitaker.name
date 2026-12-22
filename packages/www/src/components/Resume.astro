@@ -12,9 +12,9 @@ const history = experience.filter((entry) => entry.end !== 'Current');
     <div data-resume-body class="resume-body flex flex-col gap-16">
       <div>
         <h2 class="resume-label">Current</h2>
-        <ol class="resume-timeline">
+        <ol class="mt-6">
           {current.map((entry) => (
-            <ResumeEntry entry={entry} />
+            <ResumeEntry entry={entry} compact />
           ))}
         </ol>
       </div>

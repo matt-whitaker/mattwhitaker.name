@@ -181,6 +181,18 @@ html {
     @apply border-2 border-accent bg-paper;
   }
 
+  .resume-entry--compact {
+    grid-template-columns: 1fr;
+  }
+
+  .resume-entry--compact .resume-entry__body {
+    @apply border-l-0 pl-0;
+  }
+
+  .resume-entry--compact .resume-entry__body::before {
+    content: none;
+  }
+
   /* Collapsed highlights — a native <details>; the summary swaps its
      label on open via the two spans, no JS. */
   .resume-more {
