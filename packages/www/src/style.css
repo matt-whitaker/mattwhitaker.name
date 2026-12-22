@@ -266,8 +266,10 @@ html {
     font-size: 0.625rem;
   }
 
+  /* Cards are invisible containers: the grid does the layout, nothing
+     draws a box. */
   .resume-card {
-    @apply rounded-2xl border border-ink/10 bg-white p-6 shadow-sm;
+    @apply min-w-0;
   }
 
   .resume-chip {
