@@ -41,6 +41,7 @@ export const experience = [
   {
     id: 'payi',
     kind: 'role',
+    logo: 'logo-ascerta',
     name: 'Ascerta (formerly Pay-i)',
     title: 'Senior Frontend Engineer',
     location: 'Bellevue, WA',
@@ -71,6 +72,7 @@ export const experience = [
   {
     id: 'smar',
     kind: 'role',
+    logo: 'logo-smartsheet',
     name: 'Smartsheet',
     title: 'Senior Software Engineer',
     location: 'Bellevue, WA',
@@ -90,6 +92,7 @@ export const experience = [
   {
     id: 'sap',
     kind: 'role',
+    logo: 'logo-sap',
     name: 'SAP Concur',
     title: 'Software Engineer II',
     location: 'Bellevue, WA',
@@ -107,6 +110,7 @@ export const experience = [
   {
     id: 'appl',
     kind: 'role',
+    logo: 'logo-applause',
     name: 'Applause',
     title: 'Front-end Engineer',
     location: 'Bellevue, WA',
@@ -120,6 +124,7 @@ export const experience = [
   {
     id: 'slal',
     kind: 'role',
+    logo: 'logo-slalom',
     name: 'Slalom Consulting',
     title: 'Software Engineer',
     location: 'Seattle, WA',
@@ -137,6 +142,7 @@ export const experience = [
   {
     id: 'uw',
     kind: 'role',
+    logo: 'logo-uw',
     name: 'University of Washington',
     title: 'Student Web Developer',
     location: 'Seattle, WA',
@@ -150,6 +156,7 @@ export const experience = [
   {
     id: 'vous',
     kind: 'role',
+    logo: 'logo-vous',
     name: 'Vous Vitamin (formerly Vous)',
     title: 'Ruby on Rails Internship',
     location: 'Seattle, WA',
