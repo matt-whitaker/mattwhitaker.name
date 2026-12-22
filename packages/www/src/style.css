@@ -3,6 +3,8 @@
 @theme {
   --color-accent: #275A78;
   --color-accent-soft: color-mix(in oklab, var(--color-accent), white 22%);
+  --color-accent-line: #414654;
+  --color-accent-line-soft: color-mix(in oklab, var(--color-accent-line), white 22%);
   --color-ink: #0b0f19;
   --color-paper: color-mix(in oklab, white, var(--color-accent) 4%);
 
@@ -138,6 +140,8 @@ html {
   .resume-body {
     --color-accent: var(--color-resume-accent);
     --color-accent-soft: color-mix(in oklab, var(--color-resume-accent), white 22%);
+    --color-accent-line: var(--color-resume-accent);
+    --color-accent-line-soft: var(--color-accent-soft);
   }
 
   .resume-label {
@@ -177,7 +181,7 @@ html {
   }
 
   .resume-entry--break .resume-entry__when::before {
-    @apply border-2 border-accent bg-paper;
+    @apply border-2 border-accent-line bg-paper;
   }
 
   .resume-entry__name {
@@ -230,7 +234,7 @@ html {
   }
 
   .resume-more summary {
-    @apply inline-flex cursor-pointer list-none items-center gap-1.5 text-sm font-medium text-accent transition-colors hover:text-accent-soft;
+    @apply inline-flex cursor-pointer list-none items-center gap-1.5 text-sm font-medium text-accent-line transition-colors hover:text-accent-line-soft;
   }
 
   .resume-more summary::-webkit-details-marker {
@@ -277,11 +281,11 @@ html {
   }
 
   .resume-chip {
-    @apply inline-flex items-center gap-2 rounded-full border border-accent px-3 py-1 text-sm text-resume-primary;
+    @apply inline-flex items-center gap-2 rounded-full border border-accent-line px-3 py-1 text-sm text-resume-primary;
   }
 
   .resume-chip--sm {
-    @apply border-accent/50 px-2.5 py-0.5 text-xs text-resume-secondary;
+    @apply border-accent-line/50 px-2.5 py-0.5 text-xs text-resume-secondary;
   }
 
 
@@ -550,7 +554,7 @@ html {
   }
 
   .rich-text a {
-    @apply font-semibold text-accent underline underline-offset-2 transition-colors hover:text-accent-soft;
+    @apply font-semibold text-accent-line underline underline-offset-2 transition-colors hover:text-accent-line-soft;
   }
 
   .rich-text strong {
@@ -562,6 +566,6 @@ html {
   }
 
   .rich-text blockquote {
-    @apply mt-4 border-l-2 border-accent/40 pl-4 text-ink/60;
+    @apply mt-4 border-l-2 border-accent-line/40 pl-4 text-ink/60;
   }
 }
