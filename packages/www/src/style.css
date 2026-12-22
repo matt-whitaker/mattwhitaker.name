@@ -207,14 +207,6 @@ html {
     @apply border-resume-ghost;
   }
 
-  .resume-entry--plain .resume-entry__body {
-    @apply border-transparent;
-  }
-
-  .resume-entry--plain .resume-entry__body::before {
-    content: none;
-  }
-
   .resume-entry--compact {
     grid-template-columns: 1fr;
   }
@@ -272,6 +264,10 @@ html {
   .resume-highlights li::marker {
     color: var(--color-accent);
     font-size: 0.625rem;
+  }
+
+  .resume-card {
+    @apply rounded-2xl border border-ink/10 bg-white p-6 shadow-sm;
   }
 
   .resume-chip {

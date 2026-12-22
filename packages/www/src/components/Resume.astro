@@ -28,17 +28,17 @@ const history = experience.filter((entry) => entry.end !== 'Current');
         </ol>
       </div>
 
-      <div data-resume-block>
-        <h3 class="resume-label">{headings.education}</h3>
-        {education.map((entry) => (
-          <div class="resume-entry resume-entry--plain mt-6">
-            <p class="resume-entry__when">{entry.year}</p>
-            <div class="resume-entry__body">
-              <h4 class="font-display text-lg font-semibold text-resume-primary">{entry.school}</h4>
-              <p class="text-sm text-resume-tertiary">{entry.degree} · {entry.location}</p>
+      <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <article data-resume-block class="resume-card">
+          <h3 class="resume-label">{headings.education}</h3>
+          {education.map((entry) => (
+            <div class="mt-4">
+              <h4 class="resume-entry__name">{entry.school}</h4>
+              <p class="resume-entry__role">{entry.degree} · {entry.location}</p>
+              <p class="mt-3 text-sm tabular-nums text-resume-tertiary">{entry.year}</p>
             </div>
-          </div>
-        ))}
+          ))}
+        </article>
       </div>
     </div>
 
