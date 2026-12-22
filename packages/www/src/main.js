@@ -8,7 +8,7 @@ import { initHero } from './motion/hero.js';
 // import { initPnw } from './motion/pnw.js';
 // import { initEmwhit } from './motion/emwhit.js';
 // import { initResume } from './motion/resume.js';
-import { initProjects } from './motion/projects.js';
+// import { initProjects } from './motion/projects.js';
 import { initContactCopy } from './motion/contact.js';
 import { initHashSync } from './motion/hash-sync.js';
 
@@ -21,7 +21,7 @@ initHero();
 // initPnw();
 // initEmwhit();
 // initResume();
-initProjects();
+// initProjects();
 initContactCopy();
 // Last: its deep-link jump reads pin positions the inits above create.
 initHashSync();
