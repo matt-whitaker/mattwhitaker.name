@@ -156,12 +156,14 @@ html {
   }
 
   .resume-entry__body {
-    @apply border-l border-resume-divider pl-6;
+    --rail-gap: 0.75rem;
+    @apply border-l border-resume-divider;
+    padding-left: var(--rail-gap);
   }
 
   /* The dot rides the date line, not the entry's top, and is centered
-     on the body's 1px rail: left = padding + half the border + half the
-     dot. */
+     on the body's 1px rail: left = rail gap + half the border + half
+     the dot. */
   .resume-entry__when {
     @apply relative mt-0.5 text-sm tabular-nums text-resume-tertiary;
   }
@@ -169,7 +171,7 @@ html {
   .resume-entry__when::before {
     content: '';
     @apply absolute top-1/2 h-2.5 w-2.5 -translate-y-1/2 rounded-full bg-accent;
-    left: calc(-1.5rem - 0.5px - 0.3125rem);
+    left: calc(-1 * var(--rail-gap) - 0.5px - 0.3125rem);
   }
 
   .resume-timeline .resume-entry__body {
@@ -224,7 +226,8 @@ html {
   }
 
   .resume-entry--compact .resume-entry__body {
-    @apply border-l-0 pl-0;
+    @apply border-l-0;
+    padding-left: 0;
   }
 
   /* Collapsed highlights — a native <details>; the summary swaps its
