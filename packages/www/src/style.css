@@ -207,6 +207,14 @@ html {
     @apply border-resume-ghost;
   }
 
+  .resume-entry--plain .resume-entry__body {
+    @apply border-transparent;
+  }
+
+  .resume-entry--plain .resume-entry__body::before {
+    content: none;
+  }
+
   .resume-entry--compact {
     grid-template-columns: 1fr;
   }

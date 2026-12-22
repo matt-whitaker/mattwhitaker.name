@@ -31,7 +31,7 @@ const history = experience.filter((entry) => entry.end !== 'Current');
       <div data-resume-block>
         <h3 class="resume-label">{headings.education}</h3>
         {education.map((entry) => (
-          <div class="resume-entry mt-6">
+          <div class="resume-entry resume-entry--plain mt-6">
             <p class="resume-entry__when">{entry.year}</p>
             <div class="resume-entry__body">
               <h4 class="font-display text-lg font-semibold text-resume-primary">{entry.school}</h4>
