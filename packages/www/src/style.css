@@ -181,6 +181,32 @@ html {
     @apply border-2 border-accent bg-paper;
   }
 
+  .resume-entry__name {
+    @apply font-display text-lg font-semibold text-resume-primary;
+  }
+
+  .resume-entry__role {
+    @apply text-sm text-resume-tertiary;
+  }
+
+  .resume-entry__summary {
+    @apply mt-3 text-resume-secondary;
+  }
+
+  .resume-entry--muted .resume-entry__name {
+    @apply font-medium text-resume-tertiary;
+  }
+
+  .resume-entry--muted .resume-entry__role,
+  .resume-entry--muted .resume-entry__summary,
+  .resume-entry--muted .resume-entry__when {
+    @apply text-resume-ghost;
+  }
+
+  .resume-entry--muted .resume-entry__body::before {
+    @apply border-resume-ghost;
+  }
+
   .resume-entry--compact {
     grid-template-columns: 1fr;
   }

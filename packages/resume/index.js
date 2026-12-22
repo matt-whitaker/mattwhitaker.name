@@ -58,13 +58,13 @@ export const experience = [
   {
     id: 'cb_break',
     kind: 'break',
-    name: 'Career Break',
-    title: 'A planned, life-first sabbatical',
-    start: 'Jan 2024',
-    end: 'Dec 2024',
+    name: 'Sabbatical',
+    title: 'A planned, life-first pause',
+    start: '2024',
+    end: null,
     summary:
       'Planned sabbatical for rest, personal interests, and vocal training. Kept React and design skills current by building a personal project.',
-    callouts: ['Vocal training', 'BrewDocs', 'Finance & investing', 'AI tooling'],
+    callouts: [],
     skills: [],
     highlights: [],
   },
