@@ -1,6 +1,9 @@
 ---
+import { Icon } from 'astro-icon/components';
+
 const { entry, compact = false, expandable = true, muted = false } = Astro.props;
 const tags = entry.callouts ?? entry.skills;
+const { mark, wordmark } = entry.logo ?? {};
 ---
 
 <li
@@ -20,7 +23,17 @@ const tags = entry.callouts ?? entry.skills;
     </p>
   )}
   <div class="resume-entry__body">
-    <h4 class="resume-entry__name">{entry.name}</h4>
+    <h4 class="resume-entry__name">
+      {mark && <Icon name={mark} class="resume-entry__mark" aria-hidden="true" />}
+      {wordmark ? (
+        <>
+          <Icon name={wordmark} class="resume-entry__wordmark" aria-hidden="true" />
+          <span class="sr-only">{entry.name}</span>
+        </>
+      ) : (
+        entry.name
+      )}
+    </h4>
     <p class="resume-entry__role">
       {entry.title}{entry.location && ` · ${entry.location}`}
     </p>

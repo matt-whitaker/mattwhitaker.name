@@ -1,0 +1,32 @@
+<svg viewBox="0 0 38 27" fill="none" xmlns="http://www.w3.org/2000/svg">
+<clipPath id="mask0_1_1165">
+<circle cx="16.994" cy="12.7206" r="11.2284" fill="#D9D9D9"/>
+</clipPath>
+<g clip-path="url(#mask0_1_1165)">
+<path d="M-1.96875 1.89941H36.0246" stroke="black" stroke-width="0.678453"/>
+<path d="M-1.96875 4.07031H36.0246" stroke="black" stroke-width="0.678453"/>
+<path d="M-1.96875 6.24121H36.0246" stroke="black" stroke-width="0.678453"/>
+<path d="M-1.96875 8.4126H36.0246" stroke="black" stroke-width="0.678453"/>
+<path d="M-1.96875 10.5835H36.0246" stroke="black" stroke-width="0.678453"/>
+<path d="M-1.96875 12.7544H36.0246" stroke="black" stroke-width="0.678453"/>
+<path d="M-1.96875 14.9258H36.0246" stroke="black" stroke-width="0.678453"/>
+<path d="M-1.96875 17.0967H36.0246" stroke="black" stroke-width="0.678453"/>
+<path d="M-1.96875 19.2676H36.0246" stroke="black" stroke-width="0.678453"/>
+<path d="M-1.96875 21.4385H36.0246" stroke="black" stroke-width="0.678453"/>
+<path d="M-1.96875 23.6094H36.0246" stroke="black" stroke-width="0.678453"/>
+</g>
+<clipPath id="mask1_1_1165">
+<path d="M12.8339 8.66591C16.777 4.72276 21.4528 2.83734 23.9999 3.97743C24.4834 4.34983 24.9358 4.76018 25.3524 5.20497C26.7446 7.68565 24.8677 12.5461 20.7909 16.6229C16.94 20.4738 12.3898 22.3612 9.80651 21.3856C9.11905 20.7912 8.50499 20.1151 7.97839 19.372C7.22925 16.7494 9.11766 12.3822 12.8339 8.66591Z" fill="#D9D9D9"/>
+</clipPath>
+<g clip-path="url(#mask1_1_1165)">
+<path d="M0 4.40967H37.9934" stroke="black" stroke-width="1.01768"/>
+<path d="M0 6.58105H37.9934" stroke="black" stroke-width="1.01768"/>
+<path d="M0 8.75195H37.9934" stroke="black" stroke-width="1.01768"/>
+<path d="M0 10.9229H37.9934" stroke="black" stroke-width="1.01768"/>
+<path d="M0 13.0942H37.9934" stroke="black" stroke-width="1.01768"/>
+<path d="M0 15.2651H37.9934" stroke="black" stroke-width="1.01768"/>
+<path d="M0 17.436H37.9934" stroke="black" stroke-width="1.01768"/>
+<path d="M0 19.6074H37.9934" stroke="black" stroke-width="1.01768"/>
+<path d="M0 21.7783H37.9934" stroke="black" stroke-width="1.01768"/>
+</g>
+</svg>

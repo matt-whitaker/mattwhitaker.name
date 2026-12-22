@@ -182,7 +182,20 @@ html {
   }
 
   .resume-entry__name {
-    @apply font-display text-lg font-semibold text-resume-primary;
+    @apply flex flex-wrap items-center gap-2 font-display text-lg font-semibold text-resume-primary;
+  }
+
+  /* Brand art on the name line is sized in em so it tracks the heading:
+     a mark is a square-ish glyph set before the name, a wordmark stands
+     in for the name itself. */
+  .resume-entry__mark {
+    height: 1.25em;
+    width: auto;
+  }
+
+  .resume-entry__wordmark {
+    height: 1.1em;
+    width: auto;
   }
 
   .resume-entry__role {
