@@ -9,7 +9,7 @@ This is the `mattwhitaker.name` monorepo:
 - `packages/www` — the main personal website: a single-page, scroll-driven **Astro** site with Tailwind v4 and GSAP/ScrollTrigger, plus per-project and per-archive detail pages. This is what the rest of this document describes.
 - `packages/blog` — the blog subsite (deployed alongside www at `/blog`; not currently wired into the root build).
 - `packages/core` — shared reusable tools.
-- `packages/resume` — the resume's content as plain JS data (`@mattwhitaker.name/resume`, a workspace www depends on): profile, experience, education, tech, expertise. It mirrors the printed resume maintained in the separate `job-search` repo's `resume` package; refreshing the site's resume means re-exporting that package's strings here, never editing copy in `www`.
+- `packages/resume` — the resume's content as plain JS data (`@mattwhitaker.name/resume`, a workspace www depends on): profile, experience, education, tech, expertise. It mirrors the printed resume maintained in the separate `job-search` repo's `resume` package; job entries are re-exported from that package's strings, but the career-break callouts are the site's own copy (fuller than the resume's), so a refresh is a merge, not an overwrite.
 - `packages/assets` — shared static assets (not an npm workspace).
 
 **Everything below is scoped to `packages/www`** — all relative paths (`src/...`, `astro.config.mjs`, etc.) are relative to that package's directory, not the repo root. If a task is actually about the blog or core packages instead, this document doesn't cover them.
@@ -40,7 +40,7 @@ Static output only — no SSR, no client framework islands. GSAP does all client
 
 ### The Resume section: the long one
 
-`src/components/Resume.astro` renders the data from `@mattwhitaker.name/resume` as a web-native section, not a rendering of the printed resume: a summary lede, an experience timeline (date column beside a rail-bordered body with a gold dot per entry; career breaks get a hollow dot and ghost text), education, two chip clouds, and a closing contact block. Its eyebrow/heading match the other sections.
+`src/components/Resume.astro` renders the data from `@mattwhitaker.name/resume` as a web-native section, not a rendering of the printed resume: a summary lede, an experience timeline (date column beside a rail-bordered body with a gold dot per entry), education, two chip clouds, and a closing contact block. Career breaks are **full-weight entries** here, deliberately — the printed resume minimizes them to save space, the site treats them as part of the timeline, with their own callouts (an "intentional" tag and a hollow dot are the only visual distinction). Every entry's bullets sit behind a native `<details>` toggle (`.resume-more`), leaving the meta and blurb as the scan path; no JS is involved. Its eyebrow/heading match the other sections.
 
 `[data-resume-body]` (`.resume-body`) is the **sub-theme boundary**: it rebinds `--color-accent` (and `--color-accent-soft`) to `--color-resume-accent`, so ordinary `text-accent`/`border-accent`/`bg-accent` utilities inside it render in the printed resume's gold while everything outside keeps the site accent. The resume's text scale lives in `@theme` as `--color-resume-{primary,secondary,tertiary,ghost,divider}`; the `.resume-*` component classes in `style.css` (`label`, `timeline`, `entry__*`, `highlights`, `chip`) carry the patterns.
 

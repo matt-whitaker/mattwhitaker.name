@@ -24,10 +24,18 @@ export const experience = [
     id: 'cb_mus',
     kind: 'break',
     name: 'Career Break',
+    title: 'Music, production, and agentic tooling',
     start: 'Sep 2025',
     end: 'Current',
     summary:
       'Developed songwriting, recording, and production skills. Stayed technically current building an agentic workflow with Claude Code and GitHub. Took on editing a podcast, adapting music production learnings.',
+    highlights: [
+      'Set out to make one song end to end and publish it. Wrote, recorded, and produced it with my own voice, and released it as The Emwhit Project.',
+      'Learned music production from a standing start: GarageBand, enough music theory to be dangerous, and how to produce a vocal. AI was the sounding board for most of it.',
+      'Built and launched emwhitproject.com, the project\'s own site.',
+      'Rebooted BrewDocs, my brewing documentation app, as a React and TanStack Router app on Vite, and ran the work through an agentic workflow with Claude Code and GitHub.',
+      'Took on editing a podcast, carrying the recording and production skills across.',
+    ],
   },
   {
     id: 'payi',
@@ -49,10 +57,18 @@ export const experience = [
     id: 'cb_break',
     kind: 'break',
     name: 'Career Break',
+    title: 'A planned, life-first sabbatical',
     start: 'Jan 2024',
     end: 'Dec 2024',
     summary:
       'Planned sabbatical for rest, personal interests, and vocal training. Kept React and design skills current by building a personal project.',
+    highlights: [
+      'The first prolonged break of my career, taken deliberately: a pause with life first and learning as one part of it, not the purpose.',
+      'Started vocal training, picking up a thread from my academic years that had gone quiet after graduation.',
+      'Took classes in personal finance and investing.',
+      'Started BrewDocs, the brewing app I had been mulling for years as an engineer who brews. The first iteration was built on Next.js.',
+      'Made AI tooling part of how I learn and how I build, from querying the moment I hit confusion in a class to supporting development patterns on the side project.',
+    ],
   },
   {
     id: 'smar',

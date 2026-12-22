@@ -178,11 +178,49 @@ html {
   }
 
   .resume-entry--break .resume-entry__body::before {
-    @apply border border-accent/60 bg-paper;
+    @apply border-2 border-accent bg-paper;
+  }
+
+  .resume-tag {
+    @apply rounded-full bg-accent/10 px-2 py-0.5 text-2xs font-semibold uppercase tracking-[0.14em] text-accent;
+  }
+
+  /* Collapsed highlights — a native <details>; the summary swaps its
+     label on open via the two spans, no JS. */
+  .resume-more {
+    @apply mt-3;
+  }
+
+  .resume-more summary {
+    @apply inline-flex cursor-pointer list-none items-center gap-1.5 text-sm font-medium text-accent transition-colors hover:text-accent-soft;
+  }
+
+  .resume-more summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .resume-more summary::before {
+    content: '';
+    @apply h-1.5 w-1.5 rotate-45 border-b border-r border-current transition-transform;
+    margin-top: -0.2em;
+  }
+
+  .resume-more[open] summary::before {
+    @apply -rotate-135;
+    margin-top: 0.2em;
+  }
+
+  .resume-more__open,
+  .resume-more[open] .resume-more__closed {
+    display: none;
+  }
+
+  .resume-more[open] .resume-more__open {
+    display: inline;
   }
 
   .resume-highlights {
-    @apply mt-3 list-disc pl-5 text-sm text-resume-secondary;
+    @apply mt-2 list-disc pl-5 text-sm text-resume-secondary;
   }
 
   .resume-highlights li {
