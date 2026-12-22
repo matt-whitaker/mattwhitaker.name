@@ -60,8 +60,8 @@ export const experience = [
     kind: 'break',
     name: 'Sabbatical',
     title: 'A planned, life-first pause',
-    start: '2024',
-    end: null,
+    start: 'Jan 2024',
+    end: 'Dec 2024',
     summary:
       'Planned sabbatical for rest, personal interests, and vocal training. Kept React and design skills current by building a personal project.',
     callouts: [],
