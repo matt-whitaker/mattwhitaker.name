@@ -232,6 +232,10 @@ html {
     @apply inline-flex items-center gap-2 rounded-full border border-accent px-3 py-1 text-sm text-resume-primary;
   }
 
+  .resume-chip--sm {
+    @apply border-accent/50 px-2.5 py-0.5 text-xs text-resume-secondary;
+  }
+
   .resume-chip--solid {
     @apply bg-accent font-semibold text-white transition-colors hover:bg-accent-soft;
   }

@@ -1,6 +1,6 @@
 ---
 import site from '../../site.config.js';
-import { profile, headings, experience, education, tech, expertise } from '@mattwhitaker.name/resume';
+import { profile, headings, experience, education } from '@mattwhitaker.name/resume';
 ---
 
 <section id="resume" data-resume class="border-b border-ink/10 px-6 py-24">
@@ -29,6 +29,11 @@ import { profile, headings, experience, education, tech, expertise } from '@matt
                   {entry.title}{entry.location && ` · ${entry.location}`}
                 </p>
                 <p class="mt-3 text-resume-secondary">{entry.summary}</p>
+                <ul class="mt-3 flex flex-wrap gap-1.5">
+                  {entry.skills.map((skill) => (
+                    <li class="resume-chip resume-chip--sm">{skill}</li>
+                  ))}
+                </ul>
                 {entry.highlights.length > 0 && (
                   <details class="resume-more">
                     <summary>
@@ -59,25 +64,6 @@ import { profile, headings, experience, education, tech, expertise } from '@matt
             </div>
           </div>
         ))}
-      </div>
-
-      <div class="grid gap-12 md:grid-cols-2">
-        <div data-resume-block>
-          <h3 class="resume-label">{headings.tech}</h3>
-          <ul class="mt-5 flex flex-wrap gap-2">
-            {tech.map((item) => (
-              <li class="resume-chip">{item}</li>
-            ))}
-          </ul>
-        </div>
-        <div data-resume-block>
-          <h3 class="resume-label">{headings.expertise}</h3>
-          <ul class="mt-5 flex flex-wrap gap-2">
-            {expertise.map((item) => (
-              <li class="resume-chip">{item}</li>
-            ))}
-          </ul>
-        </div>
       </div>
 
       <div data-resume-block id="contact" class="border-t border-resume-divider pt-10">

@@ -29,6 +29,7 @@ export const experience = [
     end: 'Current',
     summary:
       'Developed songwriting, recording, and production skills. Stayed technically current building an agentic workflow with Claude Code and GitHub. Took on editing a podcast, adapting music production learnings.',
+    skills: ['Claude Code', 'React', 'TanStack', 'Vite', 'Astro', 'Tailwind', 'GarageBand'],
     highlights: [
       'Set out to make one song end to end and publish it. Wrote, recorded, and produced it with my own voice, and released it as The Emwhit Project.',
       'Learned music production from a standing start: GarageBand, enough music theory to be dangerous, and how to produce a vocal. AI was the sounding board for most of it.',
@@ -47,6 +48,7 @@ export const experience = [
     end: 'Aug 2025',
     summary:
       'Frontend engineering role at an early-stage AI observability startup, rapidly prototyping product interfaces and features for agentic workflow monitoring.',
+    skills: ['React', 'TypeScript', 'Tailwind', 'GSAP', 'Highcharts'],
     highlights: [
       'Designed and built a custom multi-modal conversation renderer that parses complex agentic workflows into human-readable markdown, supporting Claude, ChatGPT, and Gemini across both human-to-model and model-to-model interactions.',
       "Took ownership of the company's web presence, designing and launching an animated parallax landing page with Tailwind and GSAP.",
@@ -62,6 +64,7 @@ export const experience = [
     end: 'Dec 2024',
     summary:
       'Planned sabbatical for rest, personal interests, and vocal training. Kept React and design skills current by building a personal project.',
+    skills: ['Next.js', 'React', 'AI tooling'],
     highlights: [
       'The first prolonged break of my career, taken deliberately: a pause with life first and learning as one part of it, not the purpose.',
       'Started vocal training, picking up a thread from my academic years that had gone quiet after graduation.',
@@ -80,6 +83,7 @@ export const experience = [
     end: 'Dec 2023',
     summary:
       'Full-stack role owning internal platforms and core services that powered company-wide initiatives, from React micro-frontends to Spring Boot microservices on AWS.',
+    skills: ['React', 'Redux', 'TypeScript', 'Java / Spring Boot', 'AWS', 'MySQL', 'SAML', 'Accessibility'],
     highlights: [
       "Led a team of 3 building the frontend platform for Smartsheet's greenfield Admin Center, used by customer admins across all sales tiers. Architected a React and Redux micro-frontend extended by 4+ teams across 4 domain areas, and owned its supporting service layer: deployment, orchestration, authentication, and delegation.",
       'Designed and built core Java Spring Boot microservices owning user, organization, and enterprise data domains, consumed by other teams and selectively exposed as public APIs. Implemented event-driven processing with SQS/SNS, with consumers deployed independently of the APIs.',
@@ -98,6 +102,7 @@ export const experience = [
     end: 'Nov 2018',
     summary:
       "Full-stack role building highly available communication services and driving the team's frontend efforts.",
+    skills: ['React', 'Python / Flask', 'Node.js', 'Cassandra', 'DynamoDB'],
     highlights: [
       'Designed and built a standalone React widget for complex visual ad campaigns, embeddable anywhere in the product with minimal performance impact and backed by heavy automated regression testing.',
       "Built a greenfield Python advertising system to replace a Google Ads dependency, designed to scale to hundreds of requests per second, plus a React admin portal for marketing deployed into the company's micro-frontend framework.",
@@ -114,6 +119,7 @@ export const experience = [
     end: 'Feb 2016',
     summary:
       "Contributed to an AngularJS and D3.js analytics dashboard, focusing on updating the product with the company's modern design system.",
+    skills: ['AngularJS', 'D3.js'],
     highlights: [],
   },
   {
@@ -126,6 +132,7 @@ export const experience = [
     end: 'Oct 2015',
     summary:
       'Consulting bench role working across multiple client engagements as a general engineer with a front-end focus.',
+    skills: ['AngularJS', 'Bootstrap', 'JavaScript', 'Google Maps'],
     highlights: [
       'Contributed to several feature areas of Maestro, a large-scale AngularJS + Bootstrap application for Madison Performance Group, with a secondary focus on mentoring peers.',
       "Built a faceted search and discovery portal for American Homes 4 Rent, including Google Maps integration, contributing to product ideation alongside the client's design team.",
@@ -142,6 +149,7 @@ export const experience = [
     end: 'May 2012',
     summary:
       'Web developer for UWTV and the Department of Student Aid, maintaining a .NET web portal and building LAMP stack internal tools that replaced paper-based processes.',
+    skills: ['.NET', 'LAMP', 'jQuery'],
     highlights: [],
   },
   {
@@ -154,6 +162,7 @@ export const experience = [
     end: 'Sep 2011',
     summary:
       'Early-stage internship building out the core web product using Ruby on Rails and Bootstrap, implementing UIs per mockups and integrating with APIs.',
+    skills: ['Ruby on Rails', 'Bootstrap'],
     highlights: [],
   },
 ];
