@@ -48,7 +48,8 @@ The sitemap is generated at build by `@astrojs/sitemap` (`public/robots.txt` poi
 
 `src/components/Resume.astro` renders the data from `@mattwhitaker.name/resume`. It has no heading of its own; everything sits in `[data-resume-body]` under gold labels:
 
-- **Work History** — a timeline (`.resume-timeline`): each entry is a date column beside a rail-bordered body with a gold dot. Entries butt together with no gap so the rails read as one line; spacing comes from the body's bottom padding. Career breaks render identically to jobs (descriptor line, blurb, skills, callouts) — a hollow dot is the only distinction. **This equal weight is deliberate**; don't reintroduce ghosted or de-emphasized styling for breaks.
+- **Current** — whatever entry ends in `Current`, isolated above the history so the present situation (a break, today) reads on its own.
+- **Work History** — the rest, as a timeline (`.resume-timeline`). Both lists render through `ResumeEntry.astro`: each entry is a date column beside a rail-bordered body with a gold dot. Entries butt together with no gap so the rails read as one line; spacing comes from the body's bottom padding. Career breaks render identically to jobs (descriptor line, blurb, skills, callouts) — a hollow dot is the only distinction. **This equal weight is deliberate**; don't reintroduce ghosted or de-emphasized styling for breaks.
 - Every entry's bullets sit behind a native `<details>` toggle (`.resume-more`), leaving the meta, blurb and skill chips as the scan path. No JS is involved; keep it that way. Entries with no `highlights` render no toggle.
 - **Skills** are chips per entry (`entry.skills`, `.resume-chip--sm`). The data package still exports the flat `tech`/`expertise` lists for the printed resume; the site doesn't render them.
 - **Education** reuses the entry layout.

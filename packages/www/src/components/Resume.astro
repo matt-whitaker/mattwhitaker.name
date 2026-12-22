@@ -1,43 +1,29 @@
 ---
 import site from '../../site.config.js';
+import ResumeEntry from './ResumeEntry.astro';
 import { headings, experience, education } from '@mattwhitaker.name/resume';
+
+const current = experience.filter((entry) => entry.end === 'Current');
+const history = experience.filter((entry) => entry.end !== 'Current');
 ---
 
 <section id="resume" data-resume class="border-b border-ink/10 px-6 py-24">
   <div class="mx-auto max-w-5xl">
     <div data-resume-body class="resume-body flex flex-col gap-16">
       <div>
-        <h2 class="resume-label">Work History</h2>
+        <h2 class="resume-label">Current</h2>
         <ol class="resume-timeline">
-          {experience.map((entry) => (
-            <li data-resume-block class:list={['resume-entry', { 'resume-entry--break': entry.kind === 'break' }]}>
-              <p class="resume-entry__when">{entry.start} – {entry.end}</p>
-              <div class="resume-entry__body">
-                <h4 class="font-display text-lg font-semibold text-resume-primary">{entry.name}</h4>
-                <p class="text-sm text-resume-tertiary">
-                  {entry.title}{entry.location && ` · ${entry.location}`}
-                </p>
-                <p class="mt-3 text-resume-secondary">{entry.summary}</p>
-                <ul class="mt-3 flex flex-wrap gap-1.5">
-                  {entry.skills.map((skill) => (
-                    <li class="resume-chip resume-chip--sm">{skill}</li>
-                  ))}
-                </ul>
-                {entry.highlights.length > 0 && (
-                  <details class="resume-more">
-                    <summary>
-                      <span class="resume-more__closed">More about this</span>
-                      <span class="resume-more__open">Less</span>
-                    </summary>
-                    <ul class="resume-highlights">
-                      {entry.highlights.map((highlight) => (
-                        <li>{highlight}</li>
-                      ))}
-                    </ul>
-                  </details>
-                )}
-              </div>
-            </li>
+          {current.map((entry) => (
+            <ResumeEntry entry={entry} />
+          ))}
+        </ol>
+      </div>
+
+      <div>
+        <h3 class="resume-label">Work History</h3>
+        <ol class="resume-timeline">
+          {history.map((entry) => (
+            <ResumeEntry entry={entry} />
           ))}
         </ol>
       </div>
