@@ -1,6 +1,4 @@
 ---
-import { Icon } from 'astro-icon/components';
-
 const { entry, compact = false, expandable = true, muted = false } = Astro.props;
 const tags = entry.callouts ?? entry.skills;
 ---
@@ -17,12 +15,9 @@ const tags = entry.callouts ?? entry.skills;
   ]}
 >
   {!compact && (
-    <div class="resume-entry__aside">
-      <p class="resume-entry__when">
-        {entry.start}{entry.end && ` – ${entry.end}`}
-      </p>
-      {entry.logo && <Icon name={entry.logo} class="resume-entry__logo" aria-hidden="true" />}
-    </div>
+    <p class="resume-entry__when">
+      {entry.start}{entry.end && ` – ${entry.end}`}
+    </p>
   )}
   <div class="resume-entry__body">
     <h4 class="resume-entry__name">{entry.name}</h4>
