@@ -148,7 +148,7 @@ html {
      entries butt together (no gap) so the rails read as one line, with
      the spacing carried by the body's bottom padding. */
   .resume-timeline {
-    @apply mt-6 flex flex-col;
+    @apply mt-6 ml-2 flex flex-col;
   }
 
   .resume-entry__body {
