@@ -23,7 +23,7 @@ const history = experience.filter((entry) => entry.end !== 'Current');
         <h3 class="resume-label">Work History</h3>
         <ol class="resume-timeline">
           {history.map((entry) => (
-            <ResumeEntry entry={entry} />
+            <ResumeEntry entry={entry} expandable={entry.kind !== 'break'} />
           ))}
         </ol>
       </div>

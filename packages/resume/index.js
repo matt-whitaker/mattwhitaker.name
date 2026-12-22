@@ -64,14 +64,9 @@ export const experience = [
     end: 'Dec 2024',
     summary:
       'Planned sabbatical for rest, personal interests, and vocal training. Kept React and design skills current by building a personal project.',
-    skills: ['Next.js', 'React', 'AI tooling'],
-    highlights: [
-      'The first prolonged break of my career, taken deliberately: a pause with life first and learning as one part of it, not the purpose.',
-      'Started vocal training, picking up a thread from my academic years that had gone quiet after graduation.',
-      'Took classes in personal finance and investing.',
-      'Started BrewDocs, the brewing app I had been mulling for years as an engineer who brews. The first iteration was built on Next.js.',
-      'Made AI tooling part of how I learn and how I build, from querying the moment I hit confusion in a class to supporting development patterns on the side project.',
-    ],
+    callouts: ['Vocal training', 'BrewDocs', 'Finance & investing', 'AI tooling'],
+    skills: [],
+    highlights: [],
   },
   {
     id: 'smar',

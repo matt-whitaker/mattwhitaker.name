@@ -7,7 +7,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 This is the `mattwhitaker.name` monorepo:
 
 - `packages/www` — the main personal website: a single-page **Astro** site with Tailwind v4 and a little GSAP, built around a long-form resume. This is what the rest of this document describes.
-- `packages/resume` — the resume's content as plain JS data (`@mattwhitaker.name/resume`, a workspace www depends on): `profile`, `experience`, `education`, plus the flat `tech`/`expertise` lists. Job entries mirror the printed resume maintained in the separate `job-search` repo's `resume` package; the career-break callouts and the per-entry `skills` are the site's own copy, so a refresh from the printed resume is a merge, not an overwrite.
+- `packages/resume` — the resume's content as plain JS data (`@mattwhitaker.name/resume`, a workspace www depends on): `profile`, `experience`, `education`, plus the flat `tech`/`expertise` lists. Job entries mirror the printed resume maintained in the separate `job-search` repo's `resume` package; the current entry's callouts, the break `callouts` tags and the per-entry `skills` are the site's own copy, so a refresh from the printed resume is a merge, not an overwrite.
 - `packages/blog` — the blog subsite (deployed alongside www at `/blog`; not currently wired into the root build).
 - `packages/core` — shared reusable tools.
 - `packages/assets` — shared static assets (not an npm workspace).
@@ -26,7 +26,7 @@ Keep code decluttered — default to no comments. A comment earns its place only
 
 ## The site's focus
 
-The homepage is a **digital resume**: not a rendering of the printed one, but a web-native, long-form section that happens to share its palette and type. It is the primary content of the site; the hero introduces it and the footer closes it. Where the printed resume condenses for space, the site has room — career breaks are full-weight timeline entries with their own callouts, and skills live on the entry they belong to rather than in one global list.
+The homepage is a **digital resume**: not a rendering of the printed one, but a web-native, long-form section that happens to share its palette and type. It is the primary content of the site; the hero introduces it and the footer closes it. Where the printed resume condenses for space, the site has room — the current situation gets its own block, career breaks sit in the timeline as peers with callout tags, and skills live on the entry they belong to rather than in one global list.
 
 `src/components/` and `src/motion/` also hold **parked** components from the site's earlier splash-page form (a stack wheel, a pinned career folder, project/archive card grids, a photo parallax, an equalizer, a standalone contact section). They are hidden, not deleted: their imports and inits are commented out in `index.astro` and `main.js`, and this document does not describe them. If one is brought back, document it then.
 
@@ -49,7 +49,7 @@ The sitemap is generated at build by `@astrojs/sitemap` (`public/robots.txt` poi
 `src/components/Resume.astro` renders the data from `@mattwhitaker.name/resume`. It has no heading of its own; everything sits in `[data-resume-body]` under gold labels:
 
 - **Current** — whatever entry ends in `Current`, isolated above the history so the present situation (a break, today) reads on its own. It renders `compact`: no date column, no rail or dot, body flush left.
-- **Work History** — the rest, as a timeline (`.resume-timeline`). Both lists render through `ResumeEntry.astro`: each entry is a date column beside a rail-bordered body with a gold dot. Entries butt together with no gap so the rails read as one line; spacing comes from the body's bottom padding. Career breaks render identically to jobs (descriptor line, blurb, skills, callouts) — a hollow dot is the only distinction. **This equal weight is deliberate**; don't reintroduce ghosted or de-emphasized styling for breaks.
+- **Work History** — the rest, as a timeline (`.resume-timeline`). Both lists render through `ResumeEntry.astro`: each entry is a date column beside a rail-bordered body with a gold dot. Entries butt together with no gap so the rails read as one line; spacing comes from the body's bottom padding. Career breaks in the history stay **simple**: same type and color as jobs, a hollow dot, a descriptor line and blurb, and a row of **callout tags** (`entry.callouts`, rendered in place of skills) naming what happened on the break — no expandable bullets. The tags are meant to be referenced elsewhere on the site later.
 - Every entry's bullets sit behind a native `<details>` toggle (`.resume-more`), leaving the meta, blurb and skill chips as the scan path. No JS is involved; keep it that way. Entries with no `highlights` render no toggle.
 - **Skills** are chips per entry (`entry.skills`, `.resume-chip--sm`). The data package still exports the flat `tech`/`expertise` lists for the printed resume; the site doesn't render them.
 - **Education** reuses the entry layout.
