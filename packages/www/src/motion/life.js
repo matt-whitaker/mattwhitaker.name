@@ -10,7 +10,7 @@ const DESKTOP_QUERY = '(min-width: 880px) and (prefers-reduced-motion: no-prefer
 // thirds, then for each panel a slide into its expanded state and a
 // longer hang to read it.
 const OPEN_HANG = 0.45;
-const HANG = 1;
+const HANG = 0.65;
 const MOVE = 0.35;
 // Seconds the scrub takes to catch up to the scrollbar, so each slide
 // eases in instead of snapping with the wheel.
