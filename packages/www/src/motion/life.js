@@ -1,5 +1,6 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { panPhoto } from './photo-pan.js';
 
 // Same 880px line as the other pinned sections. Desktop runs the panels
 // as a row, mobile as a column. Either way the stage starts as the
@@ -13,6 +14,10 @@ const STAGE_GROWN = { desktop: '75%', mobile: '100%' };
 // Set on the nav while the section is under it; style.css thins the
 // nav's backdrop so the photo and panels show through.
 const NAV_OVER_LIFE_CLASS = 'nav--over-life';
+// The photo is 130% of its frame (style.css) and starts showing its top;
+// it pans up while the section scrolls into view so that by the pin it
+// sits at the centred crop it would have had at 100%: -15/130.
+const PHOTO_PAN = -11.5;
 
 // Scroll budget in viewport heights: an opening hang on the equal
 // thirds, then for each panel a slide into its expanded state and a
@@ -38,6 +43,15 @@ export function initLife() {
   const bubble = section.querySelector('[data-life-bubble]');
   const panels = gsap.utils.toArray('[data-life-panel]', section);
   if (!stage || !panels.length) return;
+
+  // Before the pin, so its range (the section scrolling up into place)
+  // is measured against unpinned layout.
+  panPhoto(section.querySelector('[data-life-photo]'), {
+    trigger: section,
+    start: 'top bottom',
+    end: 'top top',
+    to: PHOTO_PAN,
+  });
 
   gsap.matchMedia().add({ desktop: DESKTOP_QUERY, mobile: MOBILE_QUERY }, (ctx) => {
     const { mobile } = ctx.conditions;

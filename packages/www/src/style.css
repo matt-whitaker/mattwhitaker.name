@@ -146,8 +146,29 @@ html {
     @apply relative flex h-[50vh] items-end overflow-hidden px-6 pb-6 pt-20;
   }
 
+  /* Both Mount Si photos: static, they fill their frame with object-fit.
+     With motion they are taller than the frame and motion/photo-pan.js
+     slides them up on scroll; the overflow is what the pan reveals. */
   .life__photo {
     @apply absolute inset-0 h-full w-full object-cover object-left;
+  }
+
+  .js-motion .life__photo {
+    bottom: auto;
+    height: 130%;
+  }
+
+  .hero__photo-frame {
+    @apply relative h-[50vh] shrink-0 overflow-hidden;
+  }
+
+  .hero__photo {
+    @apply absolute inset-0 h-full w-full object-cover object-top;
+  }
+
+  .js-motion .hero__photo {
+    bottom: auto;
+    height: 140%;
   }
 
   .life__bubble {
