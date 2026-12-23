@@ -3,9 +3,14 @@ import { Icon } from 'astro-icon/components';
 ---
 
 <section id="intro" data-hero class="flex min-h-screen flex-col">
-  <div class="flex flex-1 items-center px-6 pt-24 pb-12">
+  <div class="flex flex-1 items-center px-6 pt-20 pb-8 md:pt-24 md:pb-12">
+    <!-- Below md this is a two-column grid (headshot beside name and title,
+         blurb and buttons spanning under them) so the content fits in the
+         top half; the text wrapper is display: contents there so its
+         children place themselves. From md it is the headshot beside one
+         text column. -->
     <div
-      class="mx-auto flex max-w-5xl flex-col items-center gap-10 text-center md:flex-row md:items-center md:text-left"
+      class="mx-auto grid w-full max-w-5xl grid-cols-[auto_1fr] items-center gap-x-4 md:flex md:w-auto md:flex-row md:gap-10 md:text-left"
     >
       <img
         data-hero-item
@@ -13,34 +18,36 @@ import { Icon } from 'astro-icon/components';
         alt="Headshot of Matt Whitaker"
         width="200"
         height="200"
-        class="h-40 w-40 shrink-0 rounded-full object-cover ring-4 ring-accent/10"
+        class="h-20 w-20 shrink-0 rounded-full object-cover ring-4 ring-accent/10 sm:h-24 sm:w-24 md:h-40 md:w-40"
       />
 
-      <div class="flex flex-col items-center md:items-start">
-        <h1 data-hero-item class="font-display text-5xl font-light tracking-tight text-ink">
-          Matt Whitaker
-        </h1>
+      <div class="contents md:flex md:flex-col md:items-start">
+        <div class="col-start-2">
+          <h1 data-hero-item class="font-display text-3xl font-light tracking-tight text-ink sm:text-4xl md:text-5xl">
+            Matt Whitaker
+          </h1>
 
-        <p data-hero-item class="mt-4 max-w-xl text-lg text-ink/80">
-          Senior Full-stack Engineer
-        </p>
+          <p data-hero-item class="mt-1 max-w-xl text-base text-ink/80 sm:text-lg md:mt-4">
+            Senior Full-stack Engineer
+          </p>
+        </div>
 
-        <p data-hero-item class="mt-3 max-w-xl text-base text-ink/60">
+        <p data-hero-item class="col-span-2 mt-4 max-w-xl text-sm text-ink/60 sm:text-base md:mt-3">
           Over a decade of building cloud based-web applications, owning fully-vertical and complex product spaces.
           Specializing in enterprise scale, B2B applications and product-supporting microservices. Deep experience in
           React with broad experience across multiple backend stacks.
         </p>
 
-        <div data-hero-item class="mt-8 flex flex-wrap items-center justify-center gap-4 md:justify-start">
+        <div data-hero-item class="col-span-2 mt-5 flex flex-wrap items-center gap-3 md:mt-8 md:gap-4">
           <a
             href="#resume"
-            class="rounded-full bg-accent px-6 py-3 text-sm font-semibold text-paper transition-colors hover:bg-accent-soft"
+            class="rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-paper transition-colors hover:bg-accent-soft md:px-6 md:py-3"
           >
             Resume
           </a>
           <a
             href="#contact"
-            class="rounded-full border border-accent/30 px-6 py-3 text-sm font-semibold text-accent-line transition-colors hover:border-accent hover:bg-accent/5"
+            class="rounded-full border border-accent/30 px-5 py-2.5 text-sm font-semibold text-accent-line transition-colors hover:border-accent hover:bg-accent/5 md:px-6 md:py-3"
           >
             Get in touch
           </a>
