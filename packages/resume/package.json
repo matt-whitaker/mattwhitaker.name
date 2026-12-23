@@ -5,7 +5,10 @@
   "private": true,
   "type": "module",
   "main": "index.js",
-  "exports": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./style.css": "./style.css"
+  },
   "author": "Matt Whitaker",
   "license": "ISC"
 }

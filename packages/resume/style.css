@@ -1,0 +1,182 @@
+/* The resume section's styles: its palette tokens and the .resume-*
+   component classes. Imported into the host site's Tailwind stylesheet
+   after "tailwindcss" so @apply and @theme resolve there. The host is
+   expected to define --color-accent, --color-accent-soft,
+   --color-accent-line, --color-accent-line-soft and --color-paper, which
+   .resume-body rebinds to the gold inside the section. */
+
+@theme {
+  /* Palette mirrored from the printed resume (job-search/packages/resume). */
+  --color-resume-accent: #B59410;
+  --color-resume-primary: #2f333d;
+  --color-resume-secondary: #5a6070;
+  --color-resume-tertiary: #8a909d;
+  --color-resume-ghost: #aab0bc;
+  --color-resume-divider: #e8e4d9;
+}
+
+@layer components {
+  /* Resume — [data-resume-body] is the sub-theme boundary: inside it
+     accent utilities resolve to the resume's gold while the section's
+     own eyebrow/heading above it keep the site accent. */
+  .resume-body {
+    --color-accent: var(--color-resume-accent);
+    --color-accent-soft: color-mix(in oklab, var(--color-resume-accent), white 22%);
+    --color-accent-line: var(--color-resume-accent);
+    --color-accent-line-soft: var(--color-accent-soft);
+  }
+
+  .resume-label {
+    @apply font-display text-xs font-semibold uppercase tracking-[0.14em] text-accent;
+  }
+
+  /* Timeline: each entry is a date column beside a rail-bordered body;
+     entries butt together (no gap) so the rails read as one line, with
+     the spacing carried by the body's bottom padding. */
+  .resume-timeline {
+    @apply mt-6 ml-2 flex flex-col;
+  }
+
+  .resume-entry__body {
+    --rail-gap: 1rem;
+    @apply border-l border-resume-divider;
+    padding-left: var(--rail-gap);
+  }
+
+  .resume-entry__when {
+    @apply relative mt-0.5 text-sm tabular-nums text-resume-tertiary;
+  }
+
+  /* The marker rides the date line, not the entry's top, centred on the
+     body's 1px rail (left = rail gap + half the border + half the marker)
+     and masked with paper so the rail reads as passing behind it. */
+  .resume-entry__marker {
+    --marker-size: 0.875rem;
+    @apply absolute top-1/2 -translate-y-1/2 bg-paper text-accent;
+    height: var(--marker-size);
+    width: var(--marker-size);
+    left: calc(-1 * var(--rail-gap) - 0.5px - var(--marker-size) / 2);
+  }
+
+  .resume-timeline .resume-entry__body {
+    @apply pb-10;
+  }
+
+  .resume-timeline .resume-entry:last-child .resume-entry__body {
+    @apply pb-0;
+  }
+
+  .resume-entry__name {
+    @apply flex flex-wrap items-center gap-2 font-display text-lg font-semibold text-resume-primary;
+  }
+
+  /* Brand art on the name line is sized in em so it tracks the heading:
+     a mark is a square-ish glyph set before the name, a wordmark stands
+     in for the name itself. */
+  .resume-entry__mark {
+    height: 1.25em;
+    width: auto;
+  }
+
+  .resume-entry__wordmark {
+    height: 1.1em;
+    width: auto;
+  }
+
+  /* The SAP Concur lockup sets "Concur" at 0.64 of the mark's height. */
+  .resume-entry__wordmark[data-icon='logo-concur'] {
+    height: 0.8em;
+  }
+
+  .resume-entry__role {
+    @apply text-sm text-resume-tertiary;
+  }
+
+  .resume-entry__summary {
+    @apply mt-3 text-resume-secondary;
+  }
+
+  .resume-entry__tags {
+    @apply mt-3 flex flex-wrap gap-1.5;
+  }
+
+  .resume-entry--muted .resume-entry__name {
+    @apply font-medium text-resume-tertiary;
+  }
+
+  .resume-entry--muted .resume-entry__role,
+  .resume-entry--muted .resume-entry__summary,
+  .resume-entry--muted .resume-entry__when {
+    @apply text-resume-ghost;
+  }
+
+  .resume-entry--muted .resume-entry__marker {
+    @apply text-resume-ghost;
+  }
+
+  .resume-entry--compact .resume-entry__body {
+    @apply border-l-0;
+    padding-left: 0;
+  }
+
+  /* Collapsed highlights — a native <details>; the summary swaps its
+     label on open via the two spans, no JS. */
+  .resume-more {
+    @apply mt-3;
+  }
+
+  .resume-more summary {
+    @apply inline-flex cursor-pointer list-none items-center gap-1.5 text-sm font-medium text-accent-line transition-colors hover:text-accent-line-soft;
+  }
+
+  .resume-more summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .resume-more summary::before {
+    content: '';
+    @apply h-1.5 w-1.5 rotate-45 border-b border-r border-current transition-transform;
+    margin-top: -0.2em;
+  }
+
+  .resume-more[open] summary::before {
+    @apply -rotate-135;
+    margin-top: 0.2em;
+  }
+
+  .resume-more__open,
+  .resume-more[open] .resume-more__closed {
+    display: none;
+  }
+
+  .resume-more[open] .resume-more__open {
+    display: inline;
+  }
+
+  .resume-highlights {
+    @apply mt-3 list-disc pl-5 text-sm text-resume-secondary;
+  }
+
+  .resume-highlights li {
+    @apply mt-1.5;
+  }
+
+  .resume-highlights li::marker {
+    color: var(--color-accent);
+    font-size: 0.625rem;
+  }
+
+  /* Cards are invisible containers: the grid does the layout, nothing
+     draws a box. */
+  .resume-card {
+    @apply min-w-0;
+  }
+
+  .resume-chip {
+    @apply inline-flex items-center gap-2 rounded-full border border-accent px-3 py-1 text-sm text-resume-primary;
+  }
+
+  .resume-chip--sm {
+    @apply border-accent/50 px-2.5 py-0.5 text-xs text-resume-secondary;
+  }
+}
