@@ -5,24 +5,26 @@ const SCROLLED_CLASSES = ['bg-paper/85', 'backdrop-blur-sm', 'border-ink/10'];
 
 export function initNav() {
   const nav = document.querySelector('[data-nav]');
-  const hero = document.querySelector('#intro');
-  if (nav && hero) {
-    // Only the hero's bottom crossing the top matters, in either
-    // direction; onToggle would also fire as the page bottoms out.
+  const resume = document.querySelector('[data-resume]');
+  if (nav && resume) {
+    // The resume's top reaching the nav is the cue (the hero is sticky
+    // under it, so its own edges never cross anything). Only that
+    // crossing matters, in either direction; onToggle would also fire
+    // as the page bottoms out.
     const swap = (add, remove) => {
       nav.classList.remove(...remove);
       nav.classList.add(...add);
     };
     ScrollTrigger.create({
-      trigger: hero,
-      start: 'bottom top',
+      trigger: resume,
+      start: () => 'top ' + nav.getBoundingClientRect().height,
       end: 'max',
       onEnter: () => swap(SCROLLED_CLASSES, TOP_CLASSES),
       onEnterBack: () => swap(SCROLLED_CLASSES, TOP_CLASSES),
       onLeaveBack: () => swap(TOP_CLASSES, SCROLLED_CLASSES),
     });
   } else if (nav) {
-    // No hero on this page (project detail pages) — there's nothing to
+    // No resume on this page (project detail pages) — there's nothing to
     // scroll out of, so the nav just gets its scrolled treatment
     // permanently instead of sitting transparent over content.
     nav.classList.remove(...TOP_CLASSES);
