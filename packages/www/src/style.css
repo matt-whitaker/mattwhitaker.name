@@ -2,9 +2,15 @@
 @import "@mattwhitaker.name/resume/style.css";
 
 @theme {
-  --color-accent: #414654;
+  /* The page's two blues: blueash is the old printed resume's banner
+     gray-blue, blue the newer vivid one. The accent tokens below pick
+     from them — fills from --color-blue, text strokes from blueash. */
+  --color-blueash: #414654;
+  --color-blue: #1031b5;
+
+  --color-accent: var(--color-blue);
   --color-accent-soft: color-mix(in oklab, var(--color-accent), white 22%);
-  --color-accent-line: #414654;
+  --color-accent-line: var(--color-blueash);
   --color-accent-line-soft: color-mix(in oklab, var(--color-accent-line), white 22%);
   --color-ink: #0b0f19;
   --color-paper: color-mix(in oklab, white, var(--color-accent) 4%);
