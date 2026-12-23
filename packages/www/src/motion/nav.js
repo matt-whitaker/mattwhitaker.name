@@ -1,15 +1,19 @@
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
-const TOP_CLASSES = ['bg-transparent', 'border-transparent'];
+const TOP_CLASSES = ['bg-transparent', 'border-transparent', 'nav--over-hero'];
 const SCROLLED_CLASSES = ['bg-paper/85', 'backdrop-blur-sm', 'border-ink/10'];
 
 export function initNav() {
   const nav = document.querySelector('[data-nav]');
   const hero = document.querySelector('#intro');
   if (nav && hero) {
+    // `end: 'max'` keeps the trigger active for the rest of the page;
+    // without it start and end coincide and the toggle fires on and
+    // straight back off as the hero's bottom crosses the top.
     ScrollTrigger.create({
       trigger: hero,
       start: 'bottom top',
+      end: 'max',
       onToggle: (self) => {
         const [add, remove] = self.isActive
           ? [SCROLLED_CLASSES, TOP_CLASSES]
@@ -25,12 +29,6 @@ export function initNav() {
     nav.classList.remove(...TOP_CLASSES);
     nav.classList.add(...SCROLLED_CLASSES);
   }
-
-  // The logo/links/hamburger invert to paper-white while the nav overlaps
-  // emwhit's dark background — see initEmwhit() (emwhit.js), which owns
-  // that trigger since it's created after career.js's pin exists, so its
-  // position math runs against final (already-pinned) layout instead of
-  // stale pre-pin numbers.
 
   // The mobile menu is a native <details> — it already opens/closes
   // without any JS. This just closes it back up after a link inside

@@ -79,6 +79,21 @@ html {
 }
 
 @layer components {
+  /* The nav's text is ink, except over the blue hero where it goes
+     paper-white; nav.js swaps the class off once the hero scrolls away. */
+  [data-nav-invert] {
+    @apply text-ink;
+  }
+
+  .nav--over-hero [data-nav-invert] {
+    @apply text-paper;
+  }
+
+  .nav--over-hero a:hover,
+  .nav--over-hero summary:hover {
+    @apply text-paper/70;
+  }
+
   /* Career — mobile-baseline flex column; src/motion/career.js promotes
      each [data-layer] to absolute above the desktop breakpoint. */
 
