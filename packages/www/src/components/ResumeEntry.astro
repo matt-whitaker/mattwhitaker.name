@@ -4,8 +4,8 @@ import { Icon } from 'astro-icon/components';
 const { entry, compact = false, expandable = true, muted = false } = Astro.props;
 const tags = entry.callouts ?? entry.skills;
 const { mark, wordmark, alt = entry.name } = entry.logo ?? {};
-const hasMore = expandable && entry.highlights.length > 0;
-const folded = hasMore && entry.kind === 'role';
+const folded = expandable && entry.kind === 'role';
+const hasMore = folded || (expandable && entry.highlights.length > 0);
 ---
 
 <li
@@ -64,11 +64,13 @@ const folded = hasMore && entry.kind === 'role';
             ))}
           </ul>
         )}
-        <ul class="resume-highlights">
-          {entry.highlights.map((highlight) => (
-            <li>{highlight}</li>
-          ))}
-        </ul>
+        {entry.highlights.length > 0 && (
+          <ul class="resume-highlights">
+            {entry.highlights.map((highlight) => (
+              <li>{highlight}</li>
+            ))}
+          </ul>
+        )}
       </details>
     )}
   </div>
