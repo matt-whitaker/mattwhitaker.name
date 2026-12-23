@@ -3,7 +3,17 @@ import { Icon } from 'astro-icon/components';
 ---
 
 <section id="intro" data-hero class="flex min-h-screen flex-col">
-  <div class="flex flex-1 items-center px-6 pt-24 pb-12">
+  <div class="hero__photo-frame">
+    <img
+      data-hero-photo
+      src="/images/b-roll.jpg"
+      alt="Mount Si rising over a meadow in North Bend, Washington"
+      decoding="async"
+      class="hero__photo"
+    />
+  </div>
+
+  <div class="flex flex-1 items-center px-6 py-12">
     <div
       class="mx-auto flex max-w-5xl flex-col items-center gap-10 text-center md:flex-row md:items-center md:text-left"
     >
@@ -47,15 +57,5 @@ import { Icon } from 'astro-icon/components';
         </div>
       </div>
     </div>
-  </div>
-
-  <div class="hero__photo-frame">
-    <img
-      data-hero-photo
-      src="/images/b-roll.jpg"
-      alt="Mount Si rising over a meadow in North Bend, Washington"
-      decoding="async"
-      class="hero__photo"
-    />
   </div>
 </section>
