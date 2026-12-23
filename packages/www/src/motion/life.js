@@ -1,10 +1,13 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
-// Same 880px line as the other pinned sections; below it (and under
-// reduced motion) the CSS stacks the panels in normal flow and this
-// file does nothing.
+// Same 880px line as the other pinned sections. Desktop runs the panels
+// as a row; mobile runs them as a column whose stage also grows from
+// the bottom half to the whole viewport, covering the photo, as the
+// first panel expands. Under reduced motion neither matches and the CSS
+// stacks the panels in normal flow.
 const DESKTOP_QUERY = '(min-width: 880px) and (prefers-reduced-motion: no-preference)';
+const MOBILE_QUERY = '(max-width: 879.98px) and (prefers-reduced-motion: no-preference)';
 
 // Scroll budget in viewport heights: an opening hang on the equal
 // thirds, then for each panel a slide into its expanded state and a
@@ -29,13 +32,15 @@ export function initLife() {
   const panels = gsap.utils.toArray('[data-life-panel]', section);
   if (!stage || !panels.length) return;
 
-  gsap.matchMedia().add(DESKTOP_QUERY, () => {
+  gsap.matchMedia().add({ desktop: DESKTOP_QUERY, mobile: MOBILE_QUERY }, (ctx) => {
+    const { mobile } = ctx.conditions;
     const layer = (name) => panels.map((panel) => panel.querySelector(`[data-life-${name}]`));
     const condensed = layer('condensed');
     const sliver = layer('sliver');
     const full = layer('full');
 
     gsap.set(panels, { flexGrow: 1 });
+    if (mobile) gsap.set(stage, { height: '50%' });
     gsap.set(condensed, { opacity: 1 });
     gsap.set([...sliver, ...full], { opacity: 0 });
 
@@ -69,6 +74,7 @@ export function initLife() {
     panels.forEach((_, k) => {
       const at = tl.duration();
       tl.to(panels, { flexGrow: (i) => (i === k ? GROW : 1) }, at);
+      if (mobile && k === 0) tl.to(stage, { height: '100%' }, at);
       tl.to(condensed, { opacity: 0 }, at);
       panels.forEach((_, i) => {
         tl.to(full[i], { opacity: i === k ? 1 : 0 }, at);

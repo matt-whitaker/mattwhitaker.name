@@ -312,7 +312,7 @@ html {
   }
 
   .life__top {
-    @apply relative flex min-h-screen items-end overflow-hidden px-6 pb-10 pt-28;
+    @apply relative flex h-[50vh] items-end overflow-hidden px-6 pb-6 pt-20;
   }
 
   .life__photo {
@@ -365,6 +365,53 @@ html {
 
   .life-link {
     @apply inline-block rounded-full border border-paper/20 px-5 py-2 text-sm font-semibold transition-colors hover:border-accent-soft hover:text-accent-soft;
+  }
+
+  @media (max-width: 879.98px) {
+    .js-motion .life {
+      @apply relative h-dvh overflow-hidden;
+    }
+
+    .js-motion .life__stage {
+      @apply absolute inset-x-0 bottom-0 h-1/2;
+    }
+
+    .js-motion .life-panel {
+      flex: 1 1 0;
+      min-height: 3rem;
+    }
+
+    .js-motion .life-panel__condensed {
+      @apply absolute inset-0 flex flex-col items-center justify-center px-6 text-center;
+    }
+
+    .js-motion .life-panel__condensed h3 {
+      @apply text-xl;
+    }
+
+    .js-motion .life-panel__condensed p {
+      @apply text-xs;
+    }
+
+    .js-motion .life-panel__sliver {
+      @apply absolute inset-0 flex items-center justify-center opacity-0;
+    }
+
+    .js-motion .life-panel__sliver span {
+      @apply text-base;
+    }
+
+    .js-motion .life-panel__full {
+      @apply absolute inset-0 justify-center overflow-hidden p-6 opacity-0;
+    }
+
+    .js-motion .life-panel__full h3 {
+      @apply text-2xl;
+    }
+
+    .life__stage--choosing .life-panel {
+      @apply cursor-pointer;
+    }
   }
 
   @media (min-width: 880px) {
