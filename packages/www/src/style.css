@@ -161,17 +161,19 @@ html {
     padding-left: var(--rail-gap);
   }
 
-  /* The dot rides the date line, not the entry's top, and is centered
-     on the body's 1px rail: left = rail gap + half the border + half
-     the dot. */
   .resume-entry__when {
     @apply relative mt-0.5 text-sm tabular-nums text-resume-tertiary;
   }
 
-  .resume-entry__when::before {
-    content: '';
-    @apply absolute top-1/2 h-2.5 w-2.5 -translate-y-1/2 rounded-full bg-accent;
-    left: calc(-1 * var(--rail-gap) - 0.5px - 0.3125rem);
+  /* The marker rides the date line, not the entry's top, centred on the
+     body's 1px rail (left = rail gap + half the border + half the marker)
+     and masked with paper so the rail reads as passing behind it. */
+  .resume-entry__marker {
+    --marker-size: 0.875rem;
+    @apply absolute top-1/2 -translate-y-1/2 bg-paper text-accent;
+    height: var(--marker-size);
+    width: var(--marker-size);
+    left: calc(-1 * var(--rail-gap) - 0.5px - var(--marker-size) / 2);
   }
 
   .resume-timeline .resume-entry__body {
@@ -180,10 +182,6 @@ html {
 
   .resume-timeline .resume-entry:last-child .resume-entry__body {
     @apply pb-0;
-  }
-
-  .resume-entry--break .resume-entry__when::before {
-    @apply border-2 border-accent bg-paper;
   }
 
   .resume-entry__name {
@@ -221,8 +219,8 @@ html {
     @apply text-resume-ghost;
   }
 
-  .resume-entry--muted .resume-entry__when::before {
-    @apply border-resume-ghost;
+  .resume-entry--muted .resume-entry__marker {
+    @apply text-resume-ghost;
   }
 
   .resume-entry--compact .resume-entry__body {
