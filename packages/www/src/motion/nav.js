@@ -7,20 +7,19 @@ export function initNav() {
   const nav = document.querySelector('[data-nav]');
   const hero = document.querySelector('#intro');
   if (nav && hero) {
-    // `end: 'max'` keeps the trigger active for the rest of the page;
-    // without it start and end coincide and the toggle fires on and
-    // straight back off as the hero's bottom crosses the top.
+    // Only the hero's bottom crossing the top matters, in either
+    // direction; onToggle would also fire as the page bottoms out.
+    const swap = (add, remove) => {
+      nav.classList.remove(...remove);
+      nav.classList.add(...add);
+    };
     ScrollTrigger.create({
       trigger: hero,
       start: 'bottom top',
       end: 'max',
-      onToggle: (self) => {
-        const [add, remove] = self.isActive
-          ? [SCROLLED_CLASSES, TOP_CLASSES]
-          : [TOP_CLASSES, SCROLLED_CLASSES];
-        nav.classList.remove(...remove);
-        nav.classList.add(...add);
-      },
+      onEnter: () => swap(SCROLLED_CLASSES, TOP_CLASSES),
+      onEnterBack: () => swap(SCROLLED_CLASSES, TOP_CLASSES),
+      onLeaveBack: () => swap(TOP_CLASSES, SCROLLED_CLASSES),
     });
   } else if (nav) {
     // No hero on this page (project detail pages) — there's nothing to

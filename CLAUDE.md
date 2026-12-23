@@ -88,6 +88,6 @@ What's live:
 
 - `hero.js` — the load-in: fades/slides `[data-hero-item]` elements up from the pre-hidden state the anti-flash script set.
 - `nav.js` — swaps the fixed nav between transparent (over the hero) and opaque-scrolled styling; on pages with no hero (detail pages) it applies the scrolled treatment immediately. Also closes the mobile `<details>` menu after a link tap.
-- `life.js` — the Life section's pin and panel scrub, desktop and motion-safe only (see above).
+- `life.js` — the Life section's pin and panel scrub, motion-safe only (see above). It also marks the nav `nav--over-life` while the section is under it, which thins the nav's backdrop.
 - `contact.js` — the click-to-copy email: writes to the clipboard and swaps the label to "Copied!" for two seconds; falls through to `mailto:` if the clipboard is unavailable.
 - `hash-sync.js` — homepage-only (bails without `[data-hero]`). Scrollspy: the section crossing a line 30% down the viewport claims the hash without adding history entries; the hash is stripped at the top of the page; a bottom-of-page clamp credits the last section on tall viewports. Deep links re-scroll after `window` load, landing a section's top just under the fixed nav. Section detection uses **IntersectionObserver**, not precomputed scroll ranges — it reads live geometry, so the `<details>` toggles changing page height can't put it out of step.

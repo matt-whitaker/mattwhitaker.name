@@ -270,6 +270,12 @@ html {
 
   }
 
+  /* Over the Life section the nav's frosted backdrop thins right out
+     (important: it has to beat the bg-paper/85 utility nav.js toggles). */
+  .nav--over-life {
+    @apply bg-paper/20!;
+  }
+
   .life-panel--pickable {
     @apply cursor-pointer;
   }

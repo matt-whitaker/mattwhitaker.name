@@ -10,6 +10,9 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 const DESKTOP_QUERY = '(min-width: 880px) and (prefers-reduced-motion: no-preference)';
 const MOBILE_QUERY = '(max-width: 879.98px) and (prefers-reduced-motion: no-preference)';
 const STAGE_GROWN = { desktop: '75%', mobile: '100%' };
+// Set on the nav while the section is under it; style.css thins the
+// nav's backdrop so the photo and panels show through.
+const NAV_OVER_LIFE_CLASS = 'nav--over-life';
 
 // Scroll budget in viewport heights: an opening hang on the equal
 // thirds, then for each panel a slide into its expanded state and a
@@ -93,11 +96,37 @@ export function initLife() {
       tl.to({}, { duration: HANG });
     });
 
+    // A trigger on a pinned element doesn't see the pin, so the nav
+    // range is built from the pin's own numbers: from the section
+    // reaching the nav to its bottom clearing the top after the pin.
+    markNavOverLife(section, {
+      start: () => trigger.start - navHeight(),
+      end: () => trigger.end + section.offsetHeight,
+    });
+
     return () => {
       panels.forEach((panel, k) => {
         panel.removeEventListener('click', onPick[k]);
         panel.classList.remove(PICKABLE_CLASS);
       });
     };
+  });
+
+  gsap.matchMedia().add('(prefers-reduced-motion: reduce)', () => {
+    markNavOverLife(section, { start: () => 'top ' + navHeight(), end: 'bottom top' });
+  });
+}
+
+function navHeight() {
+  return document.querySelector('[data-nav]')?.getBoundingClientRect().height ?? 0;
+}
+
+function markNavOverLife(section, range) {
+  const nav = document.querySelector('[data-nav]');
+  if (!nav) return;
+  ScrollTrigger.create({
+    trigger: section,
+    ...range,
+    onToggle: (self) => nav.classList.toggle(NAV_OVER_LIFE_CLASS, self.isActive),
   });
 }
