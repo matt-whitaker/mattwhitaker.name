@@ -26,7 +26,7 @@ Keep code decluttered — default to no comments. A comment earns its place only
 
 ## The site's focus
 
-The homepage is a **digital resume**: not a rendering of the printed one, but a web-native, long-form section that happens to share its palette and type. It is the primary content of the site; the hero (a blue field with the name and title in white and the blurb and buttons in a paper card) introduces it, a pinned **Life** section (where I'm from, and three off-the-clock projects) follows it, and contact and the footer close the page. Where the printed resume condenses for space, the site has room — the current situation gets its own block, career breaks sit in the timeline as peers with callout tags, and skills live on the entry they belong to rather than in one global list.
+The homepage is a **digital resume**: not a rendering of the printed one, but a web-native, long-form section that happens to share its palette and type. It is the primary content of the site; the hero introduces it, a pinned **Life** section (where I'm from, and three off-the-clock projects) follows it, and contact and the footer close the page. Where the printed resume condenses for space, the site has room — the current situation gets its own block, career breaks sit in the timeline as peers with callout tags, and skills live on the entry they belong to rather than in one global list.
 
 `src/components/` and `src/motion/` also hold **parked** components from the site's earlier splash-page form (a stack wheel, a pinned career folder, project/archive card grids, the old PNW photo parallax and Emwhit equalizer sections whose copy now lives in Life, a standalone social footer). They are hidden, not deleted: their imports and inits are commented out in `index.astro` and `main.js`, and this document does not describe them. If one is brought back, document it then.
 
@@ -87,7 +87,7 @@ Every animation respects `prefers-reduced-motion`: content is visible by default
 What's live:
 
 - `hero.js` — the load-in: fades/slides `[data-hero-item]` elements up from the pre-hidden state the anti-flash script set.
-- `nav.js` — swaps the fixed nav between transparent-over-hero styling (`.nav--over-hero`, which also turns its text paper-white against the blue hero) and opaque-scrolled styling; on pages with no hero (detail pages) it applies the scrolled treatment immediately. Also closes the mobile `<details>` menu after a link tap.
+- `nav.js` — swaps the fixed nav between transparent (over the hero) and opaque-scrolled styling; on pages with no hero (detail pages) it applies the scrolled treatment immediately. Also closes the mobile `<details>` menu after a link tap.
 - `life.js` — the Life section's pin and panel scrub, desktop and motion-safe only (see above).
 - `contact.js` — the click-to-copy email: writes to the clipboard and swaps the label to "Copied!" for two seconds; falls through to `mailto:` if the clipboard is unavailable.
 - `hash-sync.js` — homepage-only (bails without `[data-hero]`). Scrollspy: the section crossing a line 30% down the viewport claims the hash without adding history entries; the hash is stripped at the top of the page; a bottom-of-page clamp credits the last section on tall viewports. Deep links re-scroll after `window` load, landing a section's top just under the fixed nav. Section detection uses **IntersectionObserver**, not precomputed scroll ranges — it reads live geometry, so the `<details>` toggles changing page height can't put it out of step.

@@ -1,6 +1,6 @@
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
-const TOP_CLASSES = ['bg-transparent', 'border-transparent', 'nav--over-hero'];
+const TOP_CLASSES = ['bg-transparent', 'border-transparent'];
 const SCROLLED_CLASSES = ['bg-paper/85', 'backdrop-blur-sm', 'border-ink/10'];
 
 export function initNav() {
