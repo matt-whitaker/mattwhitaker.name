@@ -124,7 +124,7 @@ export const experience = [
   {
     id: 'slal',
     kind: 'role',
-    logo: { wordmark: 'logo-slalom' },
+    logo: { wordmark: 'logo-slalom', alt: 'Slalom' },
     name: 'Slalom Consulting',
     title: 'Software Engineer',
     location: 'Seattle, WA',

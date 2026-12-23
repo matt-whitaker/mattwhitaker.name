@@ -3,7 +3,7 @@ import { Icon } from 'astro-icon/components';
 
 const { entry, compact = false, expandable = true, muted = false } = Astro.props;
 const tags = entry.callouts ?? entry.skills;
-const { mark, wordmark } = entry.logo ?? {};
+const { mark, wordmark, alt = entry.name } = entry.logo ?? {};
 ---
 
 <li
@@ -23,7 +23,7 @@ const { mark, wordmark } = entry.logo ?? {};
       {wordmark ? (
         <>
           <Icon name={wordmark} class="resume-entry__wordmark" aria-hidden="true" />
-          <span class="sr-only">{entry.name}</span>
+          <span class="sr-only">{alt}</span>
         </>
       ) : (
         entry.name
