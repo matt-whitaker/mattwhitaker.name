@@ -323,18 +323,6 @@ html {
     @apply relative w-full max-w-md rounded-3xl bg-paper/90 p-5 shadow-xl backdrop-blur-sm;
   }
 
-  .life__polaroids {
-    @apply mb-4 flex gap-3;
-  }
-
-  .life__polaroid {
-    @apply w-20 shrink-0 bg-white p-1.5 shadow-lg;
-  }
-
-  .life__polaroid img {
-    @apply aspect-[3/4] w-full border border-ink/80 object-cover;
-  }
-
   .life__stage {
     @apply flex flex-col gap-3 p-3;
   }

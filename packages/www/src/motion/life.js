@@ -8,9 +8,13 @@ const DESKTOP_QUERY = '(min-width: 880px) and (prefers-reduced-motion: no-prefer
 
 // Scroll budget in viewport heights: an opening hang on the equal
 // thirds, then for each panel a slide into its expanded state and a
-// hang to read it.
-const HANG = 0.45;
+// longer hang to read it.
+const OPEN_HANG = 0.45;
+const HANG = 1;
 const MOVE = 0.35;
+// Seconds the scrub takes to catch up to the scrollbar, so each slide
+// eases in instead of snapping with the wheel.
+const SMOOTHING = 0.8;
 // flex-grow of the expanded panel; the slivers stay at 1.
 const GROW = 9;
 
@@ -30,21 +34,21 @@ export function initLife() {
     gsap.set(condensed, { opacity: 1 });
     gsap.set([...sliver, ...full], { opacity: 0 });
 
-    const total = HANG + panels.length * (MOVE + HANG);
+    const total = OPEN_HANG + panels.length * (MOVE + HANG);
     const tl = gsap.timeline({
-      defaults: { ease: 'none', duration: MOVE },
+      defaults: { ease: 'power2.inOut', duration: MOVE },
       scrollTrigger: {
         trigger: section,
         start: 'top top',
         end: () => '+=' + total * window.innerHeight,
         pin: true,
-        scrub: true,
+        scrub: SMOOTHING,
         anticipatePin: 1,
         invalidateOnRefresh: true,
       },
     });
 
-    tl.to({}, { duration: HANG });
+    tl.to({}, { duration: OPEN_HANG });
     panels.forEach((_, k) => {
       const at = tl.duration();
       tl.to(panels, { flexGrow: (i) => (i === k ? GROW : 1) }, at);
