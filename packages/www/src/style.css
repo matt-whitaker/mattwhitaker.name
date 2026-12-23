@@ -201,6 +201,11 @@ html {
     width: auto;
   }
 
+  /* The SAP Concur lockup sets "Concur" at 0.64 of the mark's height. */
+  .resume-entry__wordmark[data-icon='logo-concur'] {
+    height: 0.8em;
+  }
+
   .resume-entry__role {
     @apply text-sm text-resume-tertiary;
   }
