@@ -15,9 +15,10 @@ const STAGE_GROWN = { desktop: '75%', mobile: '100%' };
 // nav's backdrop so the photo and panels show through.
 const NAV_OVER_LIFE_CLASS = 'nav--over-life';
 // The photo is 150% of its frame (style.css) and starts showing its top.
-// It pans up at one rate from the section entering the viewport, through
-// the pin, until the section has scrolled away, using the whole overflow
-// by the end: -50/150.
+// It pans up while the section scrolls into place, holds through the
+// pin, then pans on as the section scrolls away, using the whole
+// overflow by the end: -50/150. The two legs cover equal scroll
+// (a viewport each), so the midpoint is half.
 const PHOTO_PAN = -33.3;
 
 // Scroll budget in viewport heights: an opening hang on the equal
@@ -104,13 +105,21 @@ export function initLife() {
 
     // A trigger on a pinned element doesn't see the pin, so these ranges
     // are built from the pin's own numbers. The photo pans from the
-    // section entering at the bottom until its bottom clears the top
-    // after the pin; the nav thins from the section reaching it until
-    // the same point.
-    panPhoto(section.querySelector('[data-life-photo]'), {
+    // section entering at the bottom to the pin, then from the pin's
+    // release until its bottom clears the top; the nav thins from the
+    // section reaching it until that same point.
+    const photo = section.querySelector('[data-life-photo]');
+    panPhoto(photo, {
       trigger: section,
       start: () => trigger.start - window.innerHeight,
+      end: () => trigger.start,
+      to: PHOTO_PAN / 2,
+    });
+    panPhoto(photo, {
+      trigger: section,
+      start: () => trigger.end,
       end: () => trigger.end + section.offsetHeight,
+      from: PHOTO_PAN / 2,
       to: PHOTO_PAN,
     });
     markNavOverLife(section, {
