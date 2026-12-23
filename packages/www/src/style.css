@@ -335,6 +335,11 @@ html {
     @apply absolute inset-0 h-full w-full object-cover opacity-40;
   }
 
+  .life-panel__bg,
+  .life-panel__glyph {
+    @apply transition-transform duration-500 ease-out;
+  }
+
   /* Scrim so the full layer's text reads over any background art. */
   .life-panel::before {
     content: '';
@@ -385,7 +390,20 @@ html {
     }
 
     .js-motion .life-panel__condensed {
-      @apply absolute inset-0 flex flex-col items-center justify-end p-6 text-center;
+      @apply absolute inset-0 flex flex-col items-center justify-end p-6 text-center transition-transform duration-500 ease-out;
+    }
+
+    .life__stage--choosing .life-panel {
+      @apply cursor-pointer;
+    }
+
+    .life__stage--choosing .life-panel:hover .life-panel__bg,
+    .life__stage--choosing .life-panel:hover .life-panel__glyph {
+      transform: scale(1.08);
+    }
+
+    .life__stage--choosing .life-panel:hover .life-panel__condensed {
+      transform: scale(1.04);
     }
 
     .js-motion .life-panel__sliver {

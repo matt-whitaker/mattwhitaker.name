@@ -15,14 +15,19 @@ const MOVE = 0.35;
 // Seconds the scrub takes to catch up to the scrollbar, so each slide
 // eases in instead of snapping with the wheel.
 const SMOOTHING = 0.8;
+// While the stage is still on its equal thirds the panels are a menu:
+// this class turns on the hover zoom and pointer, and a click scrolls
+// to the point where that panel has just finished expanding.
+const CHOOSING_CLASS = 'life__stage--choosing';
 // flex-grow of the expanded panel; the slivers stay at 1.
 const GROW = 9;
 
 export function initLife() {
   const section = document.querySelector('[data-life]');
   if (!section) return;
+  const stage = section.querySelector('[data-life-stage]');
   const panels = gsap.utils.toArray('[data-life-panel]', section);
-  if (!panels.length) return;
+  if (!stage || !panels.length) return;
 
   gsap.matchMedia().add(DESKTOP_QUERY, () => {
     const layer = (name) => panels.map((panel) => panel.querySelector(`[data-life-${name}]`));
@@ -45,8 +50,20 @@ export function initLife() {
         scrub: SMOOTHING,
         anticipatePin: 1,
         invalidateOnRefresh: true,
+        onUpdate: (self) => {
+          stage.classList.toggle(CHOOSING_CLASS, self.progress <= OPEN_HANG / total);
+        },
       },
     });
+    const trigger = tl.scrollTrigger;
+
+    const expandedAt = (k) => (OPEN_HANG + k * (MOVE + HANG) + MOVE + HANG * 0.1) / total;
+    const onPick = panels.map((_, k) => () => {
+      if (!stage.classList.contains(CHOOSING_CLASS)) return;
+      const top = trigger.start + expandedAt(k) * (trigger.end - trigger.start);
+      window.scrollTo({ top, behavior: 'smooth' });
+    });
+    panels.forEach((panel, k) => panel.addEventListener('click', onPick[k]));
 
     tl.to({}, { duration: OPEN_HANG });
     panels.forEach((_, k) => {
@@ -59,5 +76,10 @@ export function initLife() {
       });
       tl.to({}, { duration: HANG });
     });
+
+    return () => {
+      panels.forEach((panel, k) => panel.removeEventListener('click', onPick[k]));
+      stage.classList.remove(CHOOSING_CLASS);
+    };
   });
 }
