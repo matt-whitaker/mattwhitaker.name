@@ -18,10 +18,11 @@ const MOVE = 0.35;
 // Seconds the scrub takes to catch up to the scrollbar, so each slide
 // eases in instead of snapping with the wheel.
 const SMOOTHING = 0.8;
-// While the stage is still on its equal thirds the panels are a menu:
-// this class turns on the hover zoom and pointer, and a click scrolls
-// to the point where that panel has just finished expanding.
-const CHOOSING_CLASS = 'life__stage--choosing';
+// Any panel that isn't the expanded one (all of them on the opening
+// thirds) is a menu item: this class turns on the hover zoom and
+// pointer, and a click scrolls to the point where that panel has just
+// finished expanding.
+const PICKABLE_CLASS = 'life-panel--pickable';
 // flex-grow of the expanded panel; the slivers stay at 1.
 const GROW = 9;
 
@@ -56,15 +57,18 @@ export function initLife() {
         anticipatePin: 1,
         invalidateOnRefresh: true,
         onUpdate: (self) => {
-          stage.classList.toggle(CHOOSING_CLASS, self.progress <= OPEN_HANG / total);
+          const current = expandedIndex(self.progress);
+          panels.forEach((panel, k) => panel.classList.toggle(PICKABLE_CLASS, k !== current));
         },
       },
     });
     const trigger = tl.scrollTrigger;
 
-    const expandedAt = (k) => (OPEN_HANG + k * (MOVE + HANG) + MOVE + HANG * 0.1) / total;
-    const onPick = panels.map((_, k) => () => {
-      if (!stage.classList.contains(CHOOSING_CLASS)) return;
+    const segmentStart = (k) => (OPEN_HANG + k * (MOVE + HANG)) / total;
+    const expandedIndex = (progress) => panels.findLastIndex((_, k) => progress >= segmentStart(k));
+    const expandedAt = (k) => segmentStart(k) + (MOVE + HANG * 0.1) / total;
+    const onPick = panels.map((panel, k) => () => {
+      if (!panel.classList.contains(PICKABLE_CLASS)) return;
       const top = trigger.start + expandedAt(k) * (trigger.end - trigger.start);
       window.scrollTo({ top, behavior: 'smooth' });
     });
@@ -84,8 +88,10 @@ export function initLife() {
     });
 
     return () => {
-      panels.forEach((panel, k) => panel.removeEventListener('click', onPick[k]));
-      stage.classList.remove(CHOOSING_CLASS);
+      panels.forEach((panel, k) => {
+        panel.removeEventListener('click', onPick[k]);
+        panel.classList.remove(PICKABLE_CLASS);
+      });
     };
   });
 }

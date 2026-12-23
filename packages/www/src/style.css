@@ -409,9 +409,6 @@ html {
       @apply text-2xl;
     }
 
-    .life__stage--choosing .life-panel {
-      @apply cursor-pointer;
-    }
   }
 
   @media (min-width: 880px) {
@@ -440,21 +437,23 @@ html {
       @apply absolute inset-0 flex flex-col items-center justify-end p-6 text-center transition-transform duration-500 ease-out;
     }
 
-    .life__stage--choosing .life-panel {
-      @apply cursor-pointer;
-    }
+  }
 
-    .life__stage--choosing .life-panel:hover .life-panel__bg,
-    .life__stage--choosing .life-panel:hover .life-panel__glyph {
-      transform: scale(1.08);
-    }
+  .life-panel--pickable {
+    @apply cursor-pointer;
+  }
 
-    .life__stage--choosing .life-panel:hover .life-panel__condensed {
-      transform: scale(1.04);
-    }
+  .life-panel--pickable:hover .life-panel__bg,
+  .life-panel--pickable:hover .life-panel__glyph {
+    transform: scale(1.08);
+  }
+
+  .life-panel--pickable:hover .life-panel__condensed,
+  .life-panel--pickable:hover .life-panel__sliver {
+    transform: scale(1.04);
 
     .js-motion .life-panel__sliver {
-      @apply absolute inset-0 flex items-center justify-center opacity-0;
+      @apply absolute inset-0 flex items-center justify-center opacity-0 transition-transform duration-500 ease-out;
     }
 
     .js-motion .life-panel__sliver span {
