@@ -16,21 +16,21 @@ import site from '../../site.config.js';
           data-copy-email
           data-email={site.email}
           title="Click to copy"
-          class="rounded-full bg-accent px-5 py-2 text-sm font-semibold text-paper transition-colors hover:bg-accent-soft"
+          class="btn"
         >
           <span data-copy-email-label aria-live="polite">{site.email}</span>
         </a>
         <a
           target="_blank"
           href={site.linkedin}
-          class="inline-flex items-center gap-2 rounded-full border border-accent/30 px-4 py-2 text-sm font-semibold text-accent-line transition-colors hover:border-accent hover:bg-accent/5"
+          class="btn btn--outline"
         >
           <i class="fa-brands fa-linkedin" aria-hidden="true"></i> LinkedIn
         </a>
         <a
           target="_blank"
           href={site.github}
-          class="inline-flex items-center gap-2 rounded-full border border-accent/30 px-4 py-2 text-sm font-semibold text-accent-line transition-colors hover:border-accent hover:bg-accent/5"
+          class="btn btn--outline"
         >
           <i class="fa-brands fa-github" aria-hidden="true"></i> GitHub
         </a>

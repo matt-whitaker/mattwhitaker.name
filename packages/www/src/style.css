@@ -233,8 +233,9 @@ html {
     @apply rounded-full border border-paper/20 px-2.5 py-0.5 text-xs text-paper/80;
   }
 
+  /* Same shape as .btn, in the dark panels' outline colours. */
   .life-link {
-    @apply inline-block rounded-full border border-paper/20 px-5 py-2 text-sm font-semibold transition-colors hover:border-accent-soft hover:text-accent-soft;
+    @apply inline-block rounded-sm border border-paper/20 px-2.5 py-1 text-sm font-semibold transition-colors hover:border-accent-soft hover:text-accent-soft;
   }
 
   @media (max-width: 879.98px) {
@@ -606,6 +607,19 @@ html {
     @apply mt-1;
   }
 
+  /* Buttons: tight padding, near-square corners. .btn is the filled
+     primary; add .btn--outline for the secondary. */
+  .btn {
+    @apply inline-flex items-center gap-2 rounded-sm bg-accent px-3 py-1.5 text-sm font-semibold text-paper transition-colors hover:bg-accent-soft;
+  }
+
+  .btn--outline {
+    @apply border border-accent/30 bg-transparent text-accent-line hover:border-accent hover:bg-accent/5;
+  }
+
+
+  /* Inline text link in the page palette: .link, and any link in rich text. */
+  .link,
   .rich-text a {
     @apply font-semibold text-accent-line underline underline-offset-2 transition-colors hover:text-accent-line-soft;
   }
