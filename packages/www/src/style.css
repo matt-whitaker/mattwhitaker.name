@@ -320,7 +320,7 @@ html {
   }
 
   .life__bubble {
-    @apply relative w-full max-w-md rounded-3xl bg-paper/90 p-5 shadow-xl backdrop-blur-sm;
+    @apply relative w-full max-w-md bg-paper/90 p-5 shadow-xl backdrop-blur-sm;
   }
 
   .life__stage {
