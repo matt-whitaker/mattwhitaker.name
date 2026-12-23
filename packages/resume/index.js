@@ -92,7 +92,7 @@ export const experience = [
   {
     id: 'sap',
     kind: 'role',
-    logo: { mark: 'logo-sap' },
+    logo: { mark: 'logo-sap', wordmark: 'logo-concur' },
     name: 'SAP Concur',
     title: 'Software Engineer II',
     location: 'Bellevue, WA',
