@@ -31,6 +31,7 @@ const { mark, wordmark, alt = entry.name } = entry.logo ?? {};
     </h4>
     {!compact && (
       <p class="resume-entry__when">
+        <Icon name="calendar" class="resume-entry__marker" aria-hidden="true" />
         {entry.start}{entry.end && ` – ${entry.end}`}
       </p>
     )}
