@@ -15,15 +15,19 @@ const STAGE_GROWN = { desktop: '75%', mobile: '100%' };
 // nav's backdrop so the photo and panels show through.
 const NAV_OVER_LIFE_CLASS = 'nav--over-life';
 // The photo is 150% of its frame (style.css) and starts showing its top.
-// It pans up while the section scrolls into place, holds through the
-// pin, then pans on as the section scrolls away, using the whole
-// overflow by the end: -50/150. The two legs cover equal scroll
+// It pans up while the resume reveals the section, holds through the
+// rest of the pin, then pans on as the section scrolls away, using the
+// whole overflow by the end: -50/150. The two legs cover equal scroll
 // (a viewport each), so the midpoint is half.
 const PHOTO_PAN = -33.3;
 
-// Scroll budget in viewport heights: an opening hang on the equal
-// thirds, then for each panel a slide into its expanded state and a
-// longer hang to read it.
+// Scroll budget in viewport heights: first a hold while the resume
+// glides off the pinned section (the .overlap wrapper in style.css ends
+// a viewport early), then an opening hang on the equal thirds, then for
+// each panel a slide into its expanded state and a longer hang to read
+// it. REVEAL must match the wrapper's negative margin and the section's
+// data-pin-lead, which hash-sync.js reads for jumps.
+const REVEAL = 1;
 const OPEN_HANG = 0.45;
 const HANG = 0.65;
 const MOVE = 0.35;
@@ -58,7 +62,8 @@ export function initLife() {
     gsap.set(condensed, { opacity: 1 });
     gsap.set([...sliver, ...full], { opacity: 0 });
 
-    const total = OPEN_HANG + panels.length * (MOVE + HANG);
+    const lead = REVEAL + OPEN_HANG;
+    const total = lead + panels.length * (MOVE + HANG);
     const tl = gsap.timeline({
       defaults: { ease: 'power2.inOut', duration: MOVE },
       scrollTrigger: {
@@ -77,7 +82,7 @@ export function initLife() {
     });
     const trigger = tl.scrollTrigger;
 
-    const segmentStart = (k) => (OPEN_HANG + k * (MOVE + HANG)) / total;
+    const segmentStart = (k) => (lead + k * (MOVE + HANG)) / total;
     const expandedIndex = (progress) => panels.findLastIndex((_, k) => progress >= segmentStart(k));
     const expandedAt = (k) => segmentStart(k) + (MOVE + HANG * 0.1) / total;
     const onPick = panels.map((panel, k) => () => {
@@ -87,7 +92,7 @@ export function initLife() {
     });
     panels.forEach((panel, k) => panel.addEventListener('click', onPick[k]));
 
-    tl.to({}, { duration: OPEN_HANG });
+    tl.to({}, { duration: lead });
     panels.forEach((_, k) => {
       const at = tl.duration();
       tl.to(panels, { flexGrow: (i) => (i === k ? GROW : 1) }, at);
@@ -104,15 +109,16 @@ export function initLife() {
     });
 
     // A trigger on a pinned element doesn't see the pin, so these ranges
-    // are built from the pin's own numbers. The photo pans from the
-    // section entering at the bottom to the pin, then from the pin's
-    // release until its bottom clears the top; the nav thins from the
-    // section reaching it until that same point.
+    // are built from the pin's own numbers. The photo pans while the
+    // resume reveals the section, then from the pin's release until its
+    // bottom clears the top; the nav thins from the resume's bottom
+    // passing it until that same point.
     const photo = section.querySelector('[data-life-photo]');
+    const revealEnd = () => trigger.start + REVEAL * window.innerHeight;
     panPhoto(photo, {
       trigger: section,
-      start: () => trigger.start - window.innerHeight,
-      end: () => trigger.start,
+      start: () => trigger.start,
+      end: revealEnd,
       to: PHOTO_PAN / 2,
     });
     panPhoto(photo, {
@@ -123,7 +129,7 @@ export function initLife() {
       to: PHOTO_PAN,
     });
     markNavOverLife(section, {
-      start: () => trigger.start - navHeight(),
+      start: () => revealEnd() - navHeight(),
       end: () => trigger.end + section.offsetHeight,
     });
 

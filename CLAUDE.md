@@ -36,7 +36,7 @@ The homepage is a **digital resume**: not a rendering of the printed one, but a 
 
 Static output only — no SSR, no client framework islands. The small amount of client-side work (hero load-in, nav styling, email copy, hash sync) is plain scripts, no framework.
 
-- `src/pages/index.astro` assembles the homepage from one component per section (`src/components/`): Nav, Hero, Resume, Life, Contact, Footer.
+- `src/pages/index.astro` assembles the homepage from one component per section (`src/components/`): Nav, Hero, Resume, Life, Contact, Footer. Hero and Resume sit in a `.overlap` wrapper for the overlap scroll (below).
 - `src/pages/projects/[id].astro` and `src/pages/archives/[id].astro` build a detail page per entry of the `projects`/`archives` markdown collections (`src/content.config.ts`, `src/content/*/*.md`). These routes still build and ship even though nothing on the homepage links to them; the detail body renders through the `.rich-text` element selectors in `style.css`.
 - `src/layouts/Layout.astro` owns the whole document: SEO meta (accepts `title`/`description`/`image` props with homepage defaults; canonical derives from `Astro.url.pathname`), JSON-LD Person schema, favicons/fonts, the FontAwesome kit, and the anti-flash script. **That script must stay `is:inline`** — it adds `.js-motion` to `<html>` before first paint so CSS can pre-hide the hero (`.js-motion [data-hero-item]` in `style.css`); deferred, the hero visibly flashes on load. Keep it in sync with the `gsap.to()` values in `src/motion/hero.js`.
 
@@ -56,6 +56,10 @@ The sitemap is generated at build by `@astrojs/sitemap` (`public/robots.txt` poi
 - **Contact** is its own component (`Contact.astro`) after Life, in the page palette. It carries `id="contact"` (the hero's "Get in touch" target) and the click-to-copy email (`data-copy-email`, handled by `motion/contact.js`). It is a `<div>`, not a `<section>`, on purpose — `hash-sync.js` only observes `section[id]`, so `#contact` never claims the URL hash while scrolling.
 
 Blocks and entries carry `data-resume-block` for the reveal in `motion/resume.js`, which is currently **switched off** (its import/init commented out in `main.js`).
+
+### The overlap scroll
+
+With motion, the page scrolls in layers rather than in flow (`.overlap` rules in `style.css`, `.js-motion` only; under reduced motion everything is plain flow). The hero is `sticky` inside the `.overlap` wrapper, so the resume (`relative`, paper-backed, higher z-index) scrolls over it while it stays put. The wrapper then ends a viewport early (`margin-bottom: -100vh`) and stacks above Life, so Life's pin engages while the resume's last screen is still over it, and the resume glides off to reveal it. `motion/life.js` holds its timeline for that viewport (`REVEAL`), and the section carries `data-pin-lead="1"` so `hash-sync.js` lands deep links and same-page anchor clicks (nav "Life") after the reveal rather than at the covered pin start. The three must agree: the margin, `REVEAL` and `data-pin-lead`.
 
 ### The Life section
 
@@ -91,4 +95,4 @@ What's live:
 - `nav.js` — swaps the fixed nav between transparent (over the hero) and opaque-scrolled styling; on pages with no hero (detail pages) it applies the scrolled treatment immediately. Also closes the mobile `<details>` menu after a link tap.
 - `life.js` — the Life section's pin and panel scrub, motion-safe only (see above). It also marks the nav `nav--over-life` while the section is under it, which thins the nav's backdrop.
 - `contact.js` — the click-to-copy email: writes to the clipboard and swaps the label to "Copied!" for two seconds; falls through to `mailto:` if the clipboard is unavailable.
-- `hash-sync.js` — homepage-only (bails without `[data-hero]`). Scrollspy: the section crossing a line 30% down the viewport claims the hash without adding history entries; the hash is stripped at the top of the page; a bottom-of-page clamp credits the last section on tall viewports. Deep links re-scroll after `window` load, landing a section's top just under the fixed nav. Section detection uses **IntersectionObserver**, not precomputed scroll ranges — it reads live geometry, so the `<details>` toggles changing page height can't put it out of step.
+- `hash-sync.js` — homepage-only (bails without `[data-hero]`). Scrollspy: the section crossing a line 30% down the viewport claims the hash without adding history entries (when several do, as with the sticky hero under the resume, the last in DOM order wins); the hash is stripped at the top of the page; a bottom-of-page clamp credits the last section on tall viewports. Deep links re-scroll after `window` load, landing a section's top just under the fixed nav, or a pinned section at its pin start plus its `data-pin-lead`; same-page anchor clicks to a pinned section with a lead are intercepted to land the same way. Section detection uses **IntersectionObserver**, not precomputed scroll ranges — it reads live geometry, so the `<details>` toggles changing page height can't put it out of step.

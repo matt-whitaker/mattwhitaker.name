@@ -139,11 +139,29 @@ html {
      condensed (equal thirds), full (expanded) and sliver (collapsed,
      vertical title). Layer visibility there is set by GSAP. */
   .life {
-    @apply flex flex-col bg-paper;
+    @apply relative flex flex-col bg-paper;
   }
 
   .life__top {
     @apply relative flex h-[50vh] items-end overflow-hidden px-6 pb-6 pt-20;
+  }
+
+  /* Overlap scroll (motion only): the hero sticks under the resume,
+     which scrolls over it; the wrapper then ends a viewport early so the
+     resume's last screen also glides over the pinned Life section,
+     revealing it. The wrapper sits above Life in the stack, the resume
+     above the hero. motion/life.js holds Life still for that viewport. */
+  .js-motion .overlap {
+    @apply relative z-10;
+    margin-bottom: -100vh;
+  }
+
+  .js-motion .overlap [data-hero] {
+    @apply sticky top-0;
+  }
+
+  .js-motion .overlap [data-resume] {
+    @apply z-10;
   }
 
   /* Both Mount Si photos: static, they fill their frame with object-fit.

@@ -23,15 +23,22 @@ export function initHashSync() {
     history.replaceState(null, '', id === sections[0].id ? baseUrl() : baseUrl() + '#' + id);
   };
 
+  // The sticky hero stays under the line while the resume scrolls over
+  // it, so more than one section can intersect: the last in DOM order
+  // is the one on top.
+  const intersecting = new Set();
   const observer = new IntersectionObserver(
     (entries) => {
       for (const entry of entries) {
-        if (entry.isIntersecting) setHash(entry.target.id);
+        if (entry.isIntersecting) intersecting.add(entry.target);
+        else intersecting.delete(entry.target);
       }
+      const top = sections.filter((section) => intersecting.has(section)).at(-1);
+      if (top) setHash(top.id);
     },
     // Collapses the observation root to a single line 30% down the
-    // viewport (percentages sum to 100, so exactly one section is ever
-    // active — no overlap or dead zones).
+    // viewport (percentages sum to 100, so no overlap or dead zones
+    // between sections in flow).
     { rootMargin: '-30% 0px -70% 0px' },
   );
   sections.forEach((section) => observer.observe(section));
@@ -48,24 +55,36 @@ export function initHashSync() {
     { passive: true },
   );
 
+  // Pinned sections land at their pin's engage point, plus any
+  // data-pin-lead (in viewports) the pin spends before the section is
+  // actually in view; everything else at its own top, less the fixed
+  // nav's height so headings don't start underneath it.
+  const landingFor = (el) => {
+    const pinned = ScrollTrigger.getAll().find((st) => st.pin === el);
+    const navHeight = document.querySelector('[data-nav]')?.getBoundingClientRect().height ?? 0;
+    if (pinned) return pinned.start + (Number(el.dataset.pinLead) || 0) * window.innerHeight;
+    return Math.max(0, el.getBoundingClientRect().top + window.scrollY - navHeight);
+  };
+
+  // Same-page links to a pinned section: a native jump would land at
+  // the spacer's top, before the lead; scroll to the real landing spot.
+  document.querySelectorAll('a[href^="#"], a[href^="/#"]').forEach((link) => {
+    link.addEventListener('click', (event) => {
+      const el = document.getElementById(link.hash.slice(1));
+      if (!el || !el.dataset.pinLead) return;
+      event.preventDefault();
+      window.scrollTo({ top: landingFor(el), behavior: 'smooth' });
+    });
+  });
+
   if (!deepLinkId) return;
 
   const jumpToDeepLink = () => {
     const el = document.getElementById(deepLinkId);
     if (!el) return;
-
-    // Pinned sections land at their pin's engage point; everything
-    // else at its own top, less the fixed nav's height so headings
-    // don't start underneath it.
-    const pinned = ScrollTrigger.getAll().find((st) => st.pin === el);
-    const navHeight = document.querySelector('[data-nav]')?.getBoundingClientRect().height ?? 0;
-    const top = pinned
-      ? pinned.start
-      : Math.max(0, el.getBoundingClientRect().top + window.scrollY - navHeight);
-
     // 'instant' also bypasses the html { scroll-smooth } rule — a slow
     // animated crawl to a deep link would just delay the content.
-    window.scrollTo({ top, behavior: 'instant' });
+    window.scrollTo({ top: landingFor(el), behavior: 'instant' });
   };
 
   // window load, not init time: ScrollTrigger does its own final
