@@ -26,6 +26,23 @@
     --color-accent-line-soft: var(--color-accent-soft);
   }
 
+  /* The section's top and bottom edges: an outer hairline in the host's
+     line colour, then an inset bevel (a band of shade with a band of
+     highlight under it at the top, mirrored at the bottom) so the
+     section reads as its own sheet where it overlaps its neighbours.
+     Shadows paint in order, first on top, so each wider inset band
+     shows only past the narrower one. */
+  .resume-edges {
+    --resume-edge-shade: color-mix(in oklab, var(--color-ink) 18%, transparent);
+    box-shadow:
+      0 -1px 0 0 var(--color-accent-line),
+      0 1px 0 0 var(--color-accent-line),
+      inset 0 3px 0 0 var(--resume-edge-shade),
+      inset 0 6px 0 0 white,
+      inset 0 -3px 0 0 var(--resume-edge-shade),
+      inset 0 -6px 0 0 white;
+  }
+
   .resume-label {
     @apply font-display text-xs font-semibold uppercase tracking-[0.14em] text-accent;
   }
