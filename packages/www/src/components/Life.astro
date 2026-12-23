@@ -1,0 +1,37 @@
+---
+import LifePanel from './LifePanel.astro';
+import { lifeItems } from '../data/life.js';
+---
+
+<section id="life" data-life class="life">
+  <div class="life__top">
+    <img
+      src="/images/b-roll.jpg"
+      alt="Mount Si rising over a meadow in North Bend, Washington"
+      decoding="async"
+      class="life__photo"
+    />
+
+    <div class="life__bubble">
+      <figure class="life__polaroids" aria-hidden="true">
+        <div class="life__polaroid -rotate-6">
+          <img src="/images/doggy1.jpg" alt="" />
+        </div>
+        <div class="life__polaroid translate-y-3 rotate-3">
+          <img src="/images/doggy2.jpg" alt="" />
+        </div>
+      </figure>
+      <p class="text-sm font-semibold uppercase tracking-widest text-accent">Pacific Northwest</p>
+      <h2 class="mt-1 font-display text-2xl font-bold text-ink">born and raised</h2>
+      <p class="mt-2 text-sm text-ink/80">
+        I grew up on the coast of the Pacific Northwest and went to school at the
+        University of Washington. These days I'm on the eastside, in the shadow of the
+        Cascades.
+      </p>
+    </div>
+  </div>
+
+  <div data-life-stage class="life__stage">
+    {lifeItems.map((item) => <LifePanel item={item} />)}
+  </div>
+</section>

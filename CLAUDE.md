@@ -26,9 +26,9 @@ Keep code decluttered — default to no comments. A comment earns its place only
 
 ## The site's focus
 
-The homepage is a **digital resume**: not a rendering of the printed one, but a web-native, long-form section that happens to share its palette and type. It is the primary content of the site; the hero introduces it and the footer closes it. Where the printed resume condenses for space, the site has room — the current situation gets its own block, career breaks sit in the timeline as peers with callout tags, and skills live on the entry they belong to rather than in one global list.
+The homepage is a **digital resume**: not a rendering of the printed one, but a web-native, long-form section that happens to share its palette and type. It is the primary content of the site; the hero introduces it, a pinned **Life** section (where I'm from, and three off-the-clock projects) follows it, and contact and the footer close the page. Where the printed resume condenses for space, the site has room — the current situation gets its own block, career breaks sit in the timeline as peers with callout tags, and skills live on the entry they belong to rather than in one global list.
 
-`src/components/` and `src/motion/` also hold **parked** components from the site's earlier splash-page form (a stack wheel, a pinned career folder, project/archive card grids, a photo parallax, an equalizer, a standalone contact section). They are hidden, not deleted: their imports and inits are commented out in `index.astro` and `main.js`, and this document does not describe them. If one is brought back, document it then.
+`src/components/` and `src/motion/` also hold **parked** components from the site's earlier splash-page form (a stack wheel, a pinned career folder, project/archive card grids, the old PNW photo parallax and Emwhit equalizer sections whose copy now lives in Life, a standalone social footer). They are hidden, not deleted: their imports and inits are commented out in `index.astro` and `main.js`, and this document does not describe them. If one is brought back, document it then.
 
 ## Architecture
 
@@ -36,7 +36,7 @@ The homepage is a **digital resume**: not a rendering of the printed one, but a 
 
 Static output only — no SSR, no client framework islands. The small amount of client-side work (hero load-in, nav styling, email copy, hash sync) is plain scripts, no framework.
 
-- `src/pages/index.astro` assembles the homepage from one component per section (`src/components/`): Nav, Hero, Resume, Footer.
+- `src/pages/index.astro` assembles the homepage from one component per section (`src/components/`): Nav, Hero, Resume, Life, Contact, Footer.
 - `src/pages/projects/[id].astro` and `src/pages/archives/[id].astro` build a detail page per entry of the `projects`/`archives` markdown collections (`src/content.config.ts`, `src/content/*/*.md`). These routes still build and ship even though nothing on the homepage links to them; the detail body renders through the `.rich-text` element selectors in `style.css`.
 - `src/layouts/Layout.astro` owns the whole document: SEO meta (accepts `title`/`description`/`image` props with homepage defaults; canonical derives from `Astro.url.pathname`), JSON-LD Person schema, favicons/fonts, the FontAwesome kit, and the anti-flash script. **That script must stay `is:inline`** — it adds `.js-motion` to `<html>` before first paint so CSS can pre-hide the hero (`.js-motion [data-hero-item]` in `style.css`); deferred, the hero visibly flashes on load. Keep it in sync with the `gsap.to()` values in `src/motion/hero.js`.
 
@@ -53,13 +53,19 @@ The sitemap is generated at build by `@astrojs/sitemap` (`public/robots.txt` poi
 - Each entry's detail sits behind a native `<details>` toggle (`.resume-more`). For **roles** that is the blurb, the skill chips and the bullets, so the scan path is just name, dates and title; for breaks the blurb (and any callouts) stay visible and only bullets fold, since their descriptor line is the point. No JS is involved; keep it that way. Every role gets the toggle even with no `highlights`, since the blurb and chips live there; a break with no `highlights` renders none.
 - **Skills** are chips per entry (`entry.skills`, `.resume-chip--sm`, inside the toggle on roles). The data package still exports the flat `tech`/`expertise` lists for the printed resume; the site doesn't render them.
 - **A row of cards** (`.resume-card`, a responsive grid) below the timeline. The cards are **invisible** — no border, fill or shadow; the grid alone does the layout. Education is the first card, with the UW block W (`src/icons/logo-uw.svg`, kept in its brand purple/gold) at the left; the row is meant to grow (each card carries its own gold label).
-- **Contact** closes the section, **outside** the resume body so it wears the page palette, and is where the standalone contact section went. It carries `id="contact"` (the hero's "Get in touch" target) and the click-to-copy email (`data-copy-email`, handled by `motion/contact.js`). It is a `<div>` inside the section, not a `<section>`, on purpose — `hash-sync.js` only observes `section[id]`, so `#contact` never claims the URL hash while scrolling.
+- **Contact** is its own component (`Contact.astro`) after Life, in the page palette. It carries `id="contact"` (the hero's "Get in touch" target) and the click-to-copy email (`data-copy-email`, handled by `motion/contact.js`). It is a `<div>`, not a `<section>`, on purpose — `hash-sync.js` only observes `section[id]`, so `#contact` never claims the URL hash while scrolling.
 
 Blocks and entries carry `data-resume-block` for the reveal in `motion/resume.js`, which is currently **switched off** (its import/init commented out in `main.js`).
 
+### The Life section
+
+`src/components/Life.astro` (`#life`, nav "Life") is two halves. The top is the Mount Si photo (`public/images/b-roll.jpg`, `object-left`) with a translucent **bubble** on the right holding the corgi polaroids and the Pacific Northwest copy. The bottom is a **stage** of three panels (`LifePanel.astro`, data in `src/data/life.js`: The Emwhit Project, BrewDocs, Nat 20 and Chill — the last is placeholder copy until written). Each panel carries three layers: `condensed` (title and tagline), `sliver` (vertical title) and `full` (tagline as heading, description, chips, link), over the item's image at low opacity under a scrim; an item without an image shows a FontAwesome glyph instead.
+
+Two layouts, chosen by CSS: below 880px, or whenever `.js-motion` is absent (reduced motion), the top half is a full-height photo with the bubble at the bottom and the panels stack below it showing their full layer. At 880px and up with motion, the section is viewport-height (top half photo, bottom half stage) and `motion/life.js` pins it and scrubs a timeline: an opening hang on equal thirds, then for each panel in turn a slide (tweening `flex-grow`, 9 against the slivers' 1, and crossfading the layers) and a hang. The scroll budget is in viewport heights (`HANG`, `MOVE`), and the pin releases into Contact. The breakpoint is the same 880px the parked pinned sections used.
+
 ### Icons
 
-FontAwesome is loaded as a kit `<script>` in `Layout.astro` (`site.fontawesome`) and covers the LinkedIn/GitHub glyphs in the contact chips and footer. The `astro-icon` integration (with `@iconify-json/simple-icons`) is still installed only for the parked components.
+FontAwesome is loaded as a kit `<script>` in `Layout.astro` (`site.fontawesome`) and covers the LinkedIn/GitHub glyphs in the contact chips and footer, and the d20 on the Nat 20 panel. The `astro-icon` integration (with `@iconify-json/simple-icons`) is still installed only for the parked components.
 
 ### Styling: two palettes, one fluid root lever
 
@@ -70,7 +76,7 @@ The design system is the `@theme` block in `src/style.css`: colors, fonts, and a
 
 **The fluid root lever**: `html { font-size: clamp(...) }` scales from 100% to 125% between 400px and 1536px viewports, so spacing, type and container widths grow together with the viewport. Prefer this over adding breakpoint variants for pure size growth; breakpoints are for genuine layout-mode changes (flex-direction switches, grid column counts).
 
-Reusable patterns are component classes in `style.css`: the `.resume-*` family (`label`, `timeline`, `entry__*`, `more`, `highlights`, `card`, `chip` and its `--sm` variant) and `.rich-text` (the markdown-body style for detail pages). One-off layout stays as utility classes inline in the markup. The opacity convention at the top of the file is the one to follow: `/80` for body copy, `/60` for secondary text, `/50` for footer-only chrome; `/10` for structural borders, `/20` for interactive borders on dark backgrounds. Inside the resume body, prefer the `text-resume-*` scale over ink opacities.
+Reusable patterns are component classes in `style.css`: the `.resume-*` family (`label`, `timeline`, `entry__*`, `more`, `highlights`, `card`, `chip` and its `--sm` variant), the `.life*` family (`__top`, `__bubble`, `__stage`, `-panel` and its layers, `-chip`, `-link`; the desktop rules sit under `.js-motion` and a 880px media query) and `.rich-text` (the markdown-body style for detail pages). One-off layout stays as utility classes inline in the markup. The opacity convention at the top of the file is the one to follow: `/80` for body copy, `/60` for secondary text, `/50` for footer-only chrome; `/10` for structural borders, `/20` for interactive borders on dark backgrounds. Inside the resume body, prefer the `text-resume-*` scale over ink opacities.
 
 ### Motion conventions
 
@@ -82,5 +88,6 @@ What's live:
 
 - `hero.js` — the load-in: fades/slides `[data-hero-item]` elements up from the pre-hidden state the anti-flash script set.
 - `nav.js` — swaps the fixed nav between transparent (over the hero) and opaque-scrolled styling; on pages with no hero (detail pages) it applies the scrolled treatment immediately. Also closes the mobile `<details>` menu after a link tap.
+- `life.js` — the Life section's pin and panel scrub, desktop and motion-safe only (see above).
 - `contact.js` — the click-to-copy email: writes to the clipboard and swaps the label to "Copied!" for two seconds; falls through to `mailto:` if the clipboard is unavailable.
 - `hash-sync.js` — homepage-only (bails without `[data-hero]`). Scrollspy: the section crossing a line 30% down the viewport claims the hash without adding history entries; the hash is stripped at the top of the page; a bottom-of-page clamp credits the last section on tall viewports. Deep links re-scroll after `window` load, landing a section's top just under the fixed nav. Section detection uses **IntersectionObserver**, not precomputed scroll ranges — it reads live geometry, so the `<details>` toggles changing page height can't put it out of step.

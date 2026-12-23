@@ -1,0 +1,38 @@
+---
+const { item } = Astro.props;
+---
+
+<article data-life-panel class="life-panel">
+  {item.image ? (
+    <img src={item.image} alt="" decoding="async" class="life-panel__bg" />
+  ) : (
+    <i class:list={[item.icon, 'life-panel__glyph']} aria-hidden="true"></i>
+  )}
+
+  <div data-life-condensed class="life-panel__condensed" aria-hidden="true">
+    <h3 class="font-display text-2xl font-bold">{item.title}</h3>
+    <p class="mt-1 text-sm text-paper/70">{item.tagline}</p>
+  </div>
+
+  <div data-life-sliver class="life-panel__sliver" aria-hidden="true">
+    <span class="font-display text-lg font-semibold tracking-wide">{item.title}</span>
+  </div>
+
+  <div data-life-full class="life-panel__full">
+    <p class="text-sm font-semibold uppercase tracking-widest text-accent-soft">{item.title}</p>
+    <h3 class="font-display text-3xl font-bold">{item.tagline}</h3>
+    <p class="max-w-xl text-paper/80">{item.description}</p>
+    {item.tags.length > 0 && (
+      <ul class="flex flex-wrap gap-1.5">
+        {item.tags.map((tag) => (
+          <li class="life-chip">{tag}</li>
+        ))}
+      </ul>
+    )}
+    {item.href && (
+      <div>
+        <a target="_blank" href={item.href} class="life-link">{item.hrefLabel ?? 'Website'}</a>
+      </div>
+    )}
+  </div>
+</article>

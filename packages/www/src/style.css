@@ -300,6 +300,121 @@ html {
 
 
   /* Chip — used for content, archive and project tags. */
+  /* Life: a photo block with a text bubble, then three project panels.
+     Below 880px, and whenever motion is reduced (no .js-motion), the
+     panels stack in normal flow showing their full layer. On the
+     desktop motion path the section is viewport-height and pinned by
+     motion/life.js, which scrubs the panels between three layers:
+     condensed (equal thirds), full (expanded) and sliver (collapsed,
+     vertical title). Layer visibility there is set by GSAP. */
+  .life {
+    @apply flex flex-col bg-paper;
+  }
+
+  .life__top {
+    @apply relative flex min-h-screen items-end overflow-hidden px-6 pb-10 pt-28;
+  }
+
+  .life__photo {
+    @apply absolute inset-0 h-full w-full object-cover object-left;
+  }
+
+  .life__bubble {
+    @apply relative w-full max-w-md rounded-3xl bg-paper/90 p-5 shadow-xl backdrop-blur-sm;
+  }
+
+  .life__polaroids {
+    @apply mb-4 flex gap-3;
+  }
+
+  .life__polaroid {
+    @apply w-20 shrink-0 bg-white p-1.5 shadow-lg;
+  }
+
+  .life__polaroid img {
+    @apply aspect-[3/4] w-full border border-ink/80 object-cover;
+  }
+
+  .life__stage {
+    @apply flex flex-col gap-3 p-3;
+  }
+
+  .life-panel {
+    @apply relative overflow-hidden rounded-2xl bg-ink text-paper;
+  }
+
+  .life-panel__bg {
+    @apply absolute inset-0 h-full w-full object-cover opacity-40;
+  }
+
+  /* Scrim so the full layer's text reads over any background art. */
+  .life-panel::before {
+    content: '';
+    @apply absolute inset-0 bg-gradient-to-r from-ink/90 via-ink/60 to-ink/20;
+  }
+
+  .life-panel__glyph {
+    @apply absolute right-6 top-6 text-7xl text-paper/15;
+  }
+
+  .life-panel__condensed,
+  .life-panel__sliver {
+    display: none;
+  }
+
+  .life-panel__full {
+    @apply relative flex flex-col gap-3 p-8;
+  }
+
+  .life-chip {
+    @apply rounded-full border border-paper/20 px-2.5 py-0.5 text-xs text-paper/80;
+  }
+
+  .life-link {
+    @apply inline-block rounded-full border border-paper/20 px-5 py-2 text-sm font-semibold transition-colors hover:border-accent-soft hover:text-accent-soft;
+  }
+
+  @media (min-width: 880px) {
+    .js-motion .life {
+      @apply h-screen overflow-hidden;
+    }
+
+    .js-motion .life__top {
+      @apply h-1/2 min-h-0 flex-none items-center justify-end px-[6vw] pb-0 pt-16;
+    }
+
+    .js-motion .life__bubble {
+      @apply w-[26rem] max-w-[45%];
+    }
+
+    .js-motion .life__stage {
+      @apply h-1/2 flex-row p-4;
+    }
+
+    .js-motion .life-panel {
+      flex: 1 1 0;
+      min-width: 3.5rem;
+    }
+
+    .js-motion .life-panel__condensed {
+      @apply absolute inset-0 flex flex-col items-center justify-end p-6 text-center;
+    }
+
+    .js-motion .life-panel__sliver {
+      @apply absolute inset-0 flex items-center justify-center opacity-0;
+    }
+
+    .js-motion .life-panel__sliver span {
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      white-space: nowrap;
+    }
+
+    .js-motion .life-panel__full {
+      @apply absolute inset-0 justify-center p-10 opacity-0;
+    }
+  }
+
   .chip {
     @apply rounded-full px-3 py-1 text-xs font-medium bg-ink/6 text-ink;
   }

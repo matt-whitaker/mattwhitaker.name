@@ -1,0 +1,39 @@
+---
+import site from '../../site.config.js';
+---
+
+{/* A <div>, not a <section>, on purpose: hash-sync.js only observes
+    section[id], so #contact never claims the URL hash while scrolling. */}
+<div id="contact" class="border-t border-ink/10 px-6 py-16">
+    <div class="mx-auto max-w-5xl">
+      <h2 class="text-sm font-semibold uppercase tracking-widest text-accent">Contact</h2>
+      <p class="mt-4 max-w-2xl text-lg text-ink/80">
+        Interested in working together? The fastest way to reach me is email.
+      </p>
+      <address class="mt-6 flex flex-wrap items-center gap-3 not-italic">
+        <a
+          href={'mailto:' + site.email}
+          data-copy-email
+          data-email={site.email}
+          title="Click to copy"
+          class="rounded-full bg-accent px-5 py-2 text-sm font-semibold text-paper transition-colors hover:bg-accent-soft"
+        >
+          <span data-copy-email-label aria-live="polite">{site.email}</span>
+        </a>
+        <a
+          target="_blank"
+          href={site.linkedin}
+          class="inline-flex items-center gap-2 rounded-full border border-accent/30 px-4 py-2 text-sm font-semibold text-accent-line transition-colors hover:border-accent hover:bg-accent/5"
+        >
+          <i class="fa-brands fa-linkedin" aria-hidden="true"></i> LinkedIn
+        </a>
+        <a
+          target="_blank"
+          href={site.github}
+          class="inline-flex items-center gap-2 rounded-full border border-accent/30 px-4 py-2 text-sm font-semibold text-accent-line transition-colors hover:border-accent hover:bg-accent/5"
+        >
+          <i class="fa-brands fa-github" aria-hidden="true"></i> GitHub
+        </a>
+      </address>
+  </div>
+</div>
