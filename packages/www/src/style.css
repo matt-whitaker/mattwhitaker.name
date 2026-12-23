@@ -614,14 +614,15 @@ html {
   }
 
   .btn--outline {
-    @apply border border-accent/30 bg-transparent text-accent-line hover:border-accent hover:bg-accent/5;
+    @apply border border-accent/30 bg-transparent text-accent hover:border-accent hover:bg-accent/5;
   }
 
 
-  /* Inline text link in the page palette: .link, and any link in rich text. */
+  /* Inline text link in the page palette: .link, and any link in rich
+     text. Accent-coloured text, underlined only on hover. */
   .link,
   .rich-text a {
-    @apply font-semibold text-accent-line underline underline-offset-2 transition-colors hover:text-accent-line-soft;
+    @apply font-semibold text-accent underline-offset-2 transition-colors hover:text-accent-soft hover:underline;
   }
 
   .rich-text strong {
