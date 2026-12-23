@@ -324,11 +324,11 @@ html {
   }
 
   .life__stage {
-    @apply flex flex-col gap-3 p-3;
+    @apply flex flex-col;
   }
 
   .life-panel {
-    @apply relative overflow-hidden rounded-2xl bg-ink text-paper;
+    @apply relative overflow-hidden bg-ink text-paper;
   }
 
   .life-panel__bg {
@@ -376,7 +376,7 @@ html {
     }
 
     .js-motion .life__stage {
-      @apply h-1/2 flex-row p-4;
+      @apply h-1/2 flex-row;
     }
 
     .js-motion .life-panel {
