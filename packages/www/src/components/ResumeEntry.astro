@@ -4,6 +4,8 @@ import { Icon } from 'astro-icon/components';
 const { entry, compact = false, expandable = true, muted = false } = Astro.props;
 const tags = entry.callouts ?? entry.skills;
 const { mark, wordmark, alt = entry.name } = entry.logo ?? {};
+const hasMore = expandable && entry.highlights.length > 0;
+const folded = hasMore && entry.kind === 'role';
 ---
 
 <li
@@ -38,20 +40,30 @@ const { mark, wordmark, alt = entry.name } = entry.logo ?? {};
     <p class="resume-entry__role">
       {entry.title}{entry.location && ` · ${entry.location}`}
     </p>
-    <p class="resume-entry__summary">{entry.summary}</p>
-    {tags.length > 0 && (
-      <ul class="mt-3 flex flex-wrap gap-1.5">
+    {!folded && (
+      <p class="resume-entry__summary">{entry.summary}</p>
+    )}
+    {!folded && tags.length > 0 && (
+      <ul class="resume-entry__tags">
         {tags.map((tag) => (
           <li class="resume-chip resume-chip--sm">{tag}</li>
         ))}
       </ul>
     )}
-    {expandable && entry.highlights.length > 0 && (
+    {hasMore && (
       <details class="resume-more">
         <summary>
           <span class="resume-more__closed">More about this</span>
           <span class="resume-more__open">Less</span>
         </summary>
+        {folded && <p class="resume-entry__summary">{entry.summary}</p>}
+        {folded && tags.length > 0 && (
+          <ul class="resume-entry__tags">
+            {tags.map((tag) => (
+              <li class="resume-chip resume-chip--sm">{tag}</li>
+            ))}
+          </ul>
+        )}
         <ul class="resume-highlights">
           {entry.highlights.map((highlight) => (
             <li>{highlight}</li>

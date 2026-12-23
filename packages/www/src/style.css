@@ -209,6 +209,10 @@ html {
     @apply mt-3 text-resume-secondary;
   }
 
+  .resume-entry__tags {
+    @apply mt-3 flex flex-wrap gap-1.5;
+  }
+
   .resume-entry--muted .resume-entry__name {
     @apply font-medium text-resume-tertiary;
   }
@@ -263,7 +267,7 @@ html {
   }
 
   .resume-highlights {
-    @apply mt-2 list-disc pl-5 text-sm text-resume-secondary;
+    @apply mt-3 list-disc pl-5 text-sm text-resume-secondary;
   }
 
   .resume-highlights li {
