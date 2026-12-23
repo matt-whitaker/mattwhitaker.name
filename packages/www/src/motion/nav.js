@@ -7,17 +7,17 @@ export function initNav() {
   const nav = document.querySelector('[data-nav]');
   const resume = document.querySelector('[data-resume]');
   if (nav && resume) {
-    // The resume's top reaching the nav is the cue (the hero is sticky
-    // under it, so its own edges never cross anything). Only that
-    // crossing matters, in either direction; onToggle would also fire
-    // as the page bottoms out.
+    // The resume's top reaching the top of the viewport is the cue (the
+    // hero is sticky under it, so its own edges never cross anything).
+    // Only that crossing matters, in either direction; onToggle would
+    // also fire as the page bottoms out.
     const swap = (add, remove) => {
       nav.classList.remove(...remove);
       nav.classList.add(...add);
     };
     ScrollTrigger.create({
       trigger: resume,
-      start: () => 'top ' + nav.getBoundingClientRect().height,
+      start: 'top top',
       end: 'max',
       onEnter: () => swap(SCROLLED_CLASSES, TOP_CLASSES),
       onEnterBack: () => swap(SCROLLED_CLASSES, TOP_CLASSES),
