@@ -14,10 +14,11 @@ const STAGE_GROWN = { desktop: '75%', mobile: '100%' };
 // Set on the nav while the section is under it; style.css thins the
 // nav's backdrop so the photo and panels show through.
 const NAV_OVER_LIFE_CLASS = 'nav--over-life';
-// The photo is 130% of its frame (style.css) and starts showing its top;
-// it pans up while the section scrolls into view so that by the pin it
-// sits at the centred crop it would have had at 100%: -15/130.
-const PHOTO_PAN = -11.5;
+// The photo is 150% of its frame (style.css) and starts showing its top.
+// It pans up at one rate from the section entering the viewport, through
+// the pin, until the section has scrolled away, using the whole overflow
+// by the end: -50/150.
+const PHOTO_PAN = -33.3;
 
 // Scroll budget in viewport heights: an opening hang on the equal
 // thirds, then for each panel a slide into its expanded state and a
@@ -43,15 +44,6 @@ export function initLife() {
   const bubble = section.querySelector('[data-life-bubble]');
   const panels = gsap.utils.toArray('[data-life-panel]', section);
   if (!stage || !panels.length) return;
-
-  // Before the pin, so its range (the section scrolling up into place)
-  // is measured against unpinned layout.
-  panPhoto(section.querySelector('[data-life-photo]'), {
-    trigger: section,
-    start: 'top bottom',
-    end: 'top top',
-    to: PHOTO_PAN,
-  });
 
   gsap.matchMedia().add({ desktop: DESKTOP_QUERY, mobile: MOBILE_QUERY }, (ctx) => {
     const { mobile } = ctx.conditions;
@@ -110,9 +102,17 @@ export function initLife() {
       tl.to({}, { duration: HANG });
     });
 
-    // A trigger on a pinned element doesn't see the pin, so the nav
-    // range is built from the pin's own numbers: from the section
-    // reaching the nav to its bottom clearing the top after the pin.
+    // A trigger on a pinned element doesn't see the pin, so these ranges
+    // are built from the pin's own numbers. The photo pans from the
+    // section entering at the bottom until its bottom clears the top
+    // after the pin; the nav thins from the section reaching it until
+    // the same point.
+    panPhoto(section.querySelector('[data-life-photo]'), {
+      trigger: section,
+      start: () => trigger.start - window.innerHeight,
+      end: () => trigger.end + section.offsetHeight,
+      to: PHOTO_PAN,
+    });
     markNavOverLife(section, {
       start: () => trigger.start - navHeight(),
       end: () => trigger.end + section.offsetHeight,
