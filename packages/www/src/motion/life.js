@@ -2,12 +2,14 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 // Same 880px line as the other pinned sections. Desktop runs the panels
-// as a row; mobile runs them as a column whose stage also grows from
-// the bottom half to the whole viewport, covering the photo, as the
-// first panel expands. Under reduced motion neither matches and the CSS
-// stacks the panels in normal flow.
+// as a row, mobile as a column. Either way the stage starts as the
+// bottom half and, as the first panel expands, grows up over the photo
+// (STAGE_GROWN of the viewport) while the bubble fades out. Under
+// reduced motion neither matches and the CSS stacks the panels in
+// normal flow.
 const DESKTOP_QUERY = '(min-width: 880px) and (prefers-reduced-motion: no-preference)';
 const MOBILE_QUERY = '(max-width: 879.98px) and (prefers-reduced-motion: no-preference)';
+const STAGE_GROWN = { desktop: '75%', mobile: '100%' };
 
 // Scroll budget in viewport heights: an opening hang on the equal
 // thirds, then for each panel a slide into its expanded state and a
@@ -30,6 +32,7 @@ export function initLife() {
   const section = document.querySelector('[data-life]');
   if (!section) return;
   const stage = section.querySelector('[data-life-stage]');
+  const bubble = section.querySelector('[data-life-bubble]');
   const panels = gsap.utils.toArray('[data-life-panel]', section);
   if (!stage || !panels.length) return;
 
@@ -41,7 +44,7 @@ export function initLife() {
     const full = layer('full');
 
     gsap.set(panels, { flexGrow: 1 });
-    if (mobile) gsap.set(stage, { height: '50%' });
+    gsap.set(stage, { height: '50%' });
     gsap.set(condensed, { opacity: 1 });
     gsap.set([...sliver, ...full], { opacity: 0 });
 
@@ -78,7 +81,10 @@ export function initLife() {
     panels.forEach((_, k) => {
       const at = tl.duration();
       tl.to(panels, { flexGrow: (i) => (i === k ? GROW : 1) }, at);
-      if (mobile && k === 0) tl.to(stage, { height: '100%' }, at);
+      if (k === 0) {
+        tl.to(stage, { height: STAGE_GROWN[mobile ? 'mobile' : 'desktop'] }, at);
+        if (bubble) tl.to(bubble, { opacity: 0 }, at);
+      }
       tl.to(condensed, { opacity: 0 }, at);
       panels.forEach((_, i) => {
         tl.to(full[i], { opacity: i === k ? 1 : 0 }, at);
