@@ -110,14 +110,17 @@ export function initLife() {
 
     // A trigger on a pinned element doesn't see the pin, so these ranges
     // are built from the pin's own numbers. The photo pans while the
-    // resume reveals the section, then from the pin's release until its
-    // bottom clears the top; the nav thins from the resume's bottom
-    // passing it until that same point.
+    // resume uncovers it (its frame is the top half, so that is the
+    // back half of the reveal: from the resume's bottom reaching the
+    // frame's bottom until it clears the top), then from the pin's
+    // release until the section's bottom clears the top; the nav thins
+    // from the resume's bottom passing it until that same point.
     const photo = section.querySelector('[data-life-photo]');
+    const frame = photo.parentElement;
     const revealEnd = () => trigger.start + REVEAL * window.innerHeight;
     panPhoto(photo, {
       trigger: section,
-      start: () => trigger.start,
+      start: () => revealEnd() - frame.offsetHeight,
       end: revealEnd,
       to: PHOTO_PAN / 2,
     });
