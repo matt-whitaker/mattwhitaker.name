@@ -3,45 +3,31 @@ import { Icon } from 'astro-icon/components';
 ---
 
 <section id="intro" data-hero class="flex min-h-screen flex-col">
-  <div class="flex flex-1 items-center px-6 pt-20 pb-8 md:pt-24 md:pb-12">
-    <!-- Below md this is a two-column grid (headshot beside name and title,
-         blurb and buttons spanning under them) so the content fits in the
-         top half; the text wrapper is display: contents there so its
-         children place themselves. From md it is the headshot beside one
-         text column. -->
-    <div
-      class="mx-auto grid w-full max-w-5xl grid-cols-[auto_1fr] items-center gap-x-4 md:flex md:w-auto md:flex-row md:gap-10 md:text-left"
-    >
+  <!-- Top half: the headshot and the text. Below md the headshot is a
+       full-width strip over the text; from md it is a rhombus in the left
+       third with the text in the other two (.hero__* in style.css). -->
+  <div class="hero__top">
+    <div class="hero__thumb-cell">
       <img
         data-hero-item
         src="/images/headshot.jpg"
         alt="Headshot of Matt Whitaker"
-        width="200"
-        height="200"
-        class="h-20 w-20 shrink-0 rounded-full object-cover ring-4 ring-accent/10 sm:h-24 sm:w-24 md:h-40 md:w-40"
+        width="2048"
+        height="2048"
+        class="hero__thumb"
       />
+    </div>
 
-      <div class="contents md:flex md:flex-col md:items-start">
-        <div class="col-start-2">
-          <h1 data-hero-item class="font-display text-3xl font-light tracking-tight text-ink sm:text-4xl md:text-5xl">
-            Matt Whitaker
-          </h1>
+    <div class="hero__text">
+      <h1 data-hero-item class="font-display text-3xl font-light tracking-tight text-ink sm:text-4xl md:text-5xl">
+        Matt Whitaker
+      </h1>
 
-          <p data-hero-item class="mt-1 max-w-xl text-base text-ink/80 sm:text-lg md:mt-4">
-            Senior Full-stack Engineer
-          </p>
-        </div>
-
-        <p data-hero-item class="col-span-2 mt-4 max-w-xl text-sm text-ink/60 sm:text-base md:mt-3">
-          Over a decade of building cloud based-web applications, owning fully-vertical and complex product spaces.
-          Specializing in enterprise scale, B2B applications and product-supporting microservices. Deep experience in
-          React with broad experience across multiple backend stacks.
-        </p>
-
-        <p data-hero-item class="col-span-2 mt-5 text-sm text-ink/60 md:mt-8">
-          In a rush? Skip to <a href="#contact" class="link">Contact Me</a>
-        </p>
-      </div>
+      <p data-hero-item class="mt-4 max-w-xl text-sm text-ink/60 sm:text-base md:mt-5">
+        Over a decade of building cloud based-web applications, owning fully-vertical and complex product spaces.
+        Specializing in enterprise scale, B2B applications and product-supporting microservices. Deep experience in
+        React with broad experience across multiple backend stacks.
+      </p>
     </div>
   </div>
 
