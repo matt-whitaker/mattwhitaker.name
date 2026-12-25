@@ -178,31 +178,31 @@ html {
 
   /* Hero top half. Below md: the headshot as a full-width strip half
      the height of the top half, under the (transparent) nav, then the
-     text. From md: a half-viewport row below the nav's clearance, the
-     headshot a rhombus centred in the left third, the text vertically
-     centred in the other two. The row is an explicit share of the
-     height so the cell's 100% resolves; the image sizes against both
-     the cell's width and height, keeping its square ratio. */
+     text. From md: a half-viewport row, the headshot filling the left
+     third top to bottom (also under the nav) with its right edge cut on
+     a slant, the text vertically centred in the other two below the
+     nav's clearance. The row is an explicit share of the height so the
+     cell's 100% resolves. */
   .hero__top {
-    @apply flex min-h-[50vh] flex-col md:grid md:h-[50vh] md:grid-cols-3 md:grid-rows-[minmax(0,1fr)] md:pt-16;
+    @apply flex min-h-[50vh] flex-col md:grid md:h-[50vh] md:grid-cols-3 md:grid-rows-[minmax(0,1fr)];
   }
 
   .hero__thumb-cell {
-    @apply h-[25vh] shrink-0 md:flex md:h-full md:min-h-0 md:items-center md:justify-center md:p-6;
+    @apply h-[25vh] shrink-0 md:h-full md:min-h-0;
   }
 
   .hero__thumb {
-    @apply h-full w-full object-cover object-[50%_45%] md:h-auto md:max-h-full md:w-auto md:max-w-full;
+    @apply h-full w-full object-cover object-[50%_45%];
   }
 
   @media (min-width: 768px) {
     .hero__thumb {
-      clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+      clip-path: polygon(0 0, 100% 0, 82% 100%, 0 100%);
     }
   }
 
   .hero__text {
-    @apply flex flex-1 flex-col justify-center px-6 py-5 md:col-span-2 md:py-0 md:pr-10;
+    @apply flex flex-1 flex-col justify-center px-6 py-5 md:col-span-2 md:px-10 md:pt-16 md:pb-0;
   }
 
   .hero__photo-frame {
