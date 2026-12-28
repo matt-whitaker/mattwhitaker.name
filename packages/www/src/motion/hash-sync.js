@@ -55,23 +55,28 @@ export function initHashSync() {
     { passive: true },
   );
 
-  // Pinned sections land at their pin's engage point, plus any
-  // data-pin-lead (in viewports) the pin spends before the section is
-  // actually in view; everything else at its own top, less the fixed
-  // nav's height so headings don't start underneath it.
+  // The hero lands at the page top: it is sticky under the resume, so
+  // once scrolled past, its measured top is always the viewport's and a
+  // native jump to it goes nowhere. Pinned sections land at their pin's
+  // engage point, plus any data-pin-lead (in viewports) the pin spends
+  // before the section is actually in view; everything else at its own
+  // top, less the fixed nav's height so headings don't start underneath
+  // it.
   const landingFor = (el) => {
+    if (el === hero) return 0;
     const pinned = ScrollTrigger.getAll().find((st) => st.pin === el);
     const navHeight = document.querySelector('[data-nav]')?.getBoundingClientRect().height ?? 0;
     if (pinned) return pinned.start + (Number(el.dataset.pinLead) || 0) * window.innerHeight;
     return Math.max(0, el.getBoundingClientRect().top + window.scrollY - navHeight);
   };
 
-  // Same-page links to a pinned section: a native jump would land at
-  // the spacer's top, before the lead; scroll to the real landing spot.
+  // Same-page links scroll to the real landing spot rather than where a
+  // native jump would go (the stuck hero's current position, a pinned
+  // section's spacer top before its lead).
   document.querySelectorAll('a[href^="#"], a[href^="/#"]').forEach((link) => {
     link.addEventListener('click', (event) => {
       const el = document.getElementById(link.hash.slice(1));
-      if (!el || !el.dataset.pinLead) return;
+      if (!el) return;
       event.preventDefault();
       window.scrollTo({ top: landingFor(el), behavior: 'smooth' });
     });
