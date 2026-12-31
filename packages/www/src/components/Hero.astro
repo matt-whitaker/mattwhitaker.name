@@ -20,17 +20,21 @@ import { Icon } from 'astro-icon/components';
     </div>
 
     <div class="hero__text">
-      <h1 data-hero-item class="font-display text-3xl font-light tracking-tight text-ink sm:text-4xl md:text-5xl">
-        Matt Whitaker
-      </h1>
+      <!-- The heading's face, weight and tracking are set once here so the
+           roles line inherits them; only size and colour differ. -->
+      <div class="font-display font-light tracking-tight">
+        <h1 data-hero-item class="text-3xl text-ink sm:text-4xl md:text-5xl">
+          Matt Whitaker
+        </h1>
 
-      <ul data-hero-item class="mt-2 flex flex-wrap gap-x-2 font-display text-base text-accent sm:text-lg md:mt-3">
-        <li>Full-stack Engineer</li>
-        <li aria-hidden="true">·</li>
-        <li>Vocalist</li>
-        <li aria-hidden="true">·</li>
-        <li>Editor</li>
-      </ul>
+        <ul data-hero-item class="mt-2 flex flex-wrap gap-x-2 text-lg text-accent sm:text-xl md:mt-3">
+          <li>Full-stack Engineer</li>
+          <li aria-hidden="true">·</li>
+          <li>Vocalist</li>
+          <li aria-hidden="true">·</li>
+          <li>Editor</li>
+        </ul>
+      </div>
 
       <p data-hero-item class="mt-4 max-w-xl text-sm text-ink/60 sm:text-base md:mt-5">
         Over a decade of building cloud based-web applications, owning fully-vertical and complex product spaces.
