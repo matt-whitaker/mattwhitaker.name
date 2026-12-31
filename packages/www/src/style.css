@@ -205,6 +205,28 @@ html {
     @apply flex flex-1 flex-col justify-center px-6 py-5 md:col-span-2 md:px-10 md:pt-16 md:pb-0;
   }
 
+  /* The roles line: items separated by a middle dot. Each item carries
+     a dot centred in the gap before it; the list is pulled left by one
+     gap inside a clipping wrapper, so the dot before an item that
+     starts a line (the first, or one that wrapped) lands outside the
+     wrapper and is hidden. */
+  .hero__roles {
+    @apply overflow-hidden;
+  }
+
+  .hero__roles ul {
+    @apply -ml-5 flex flex-wrap;
+  }
+
+  .hero__roles li {
+    @apply relative ml-5;
+  }
+
+  .hero__roles li::before {
+    content: '·';
+    @apply absolute -left-5 w-5 text-center;
+  }
+
   .hero__photo-frame {
     @apply relative h-[50vh] shrink-0 overflow-hidden;
   }
@@ -634,6 +656,13 @@ html {
 
   .rich-text li {
     @apply mt-1;
+  }
+
+  /* Eyebrow: the small uppercase tracked label in the accent, used for
+     section headers (Resume, Contact), the Life bubble and panel
+     labels, and the hero's roles line. */
+  .eyebrow {
+    @apply font-display text-sm font-semibold uppercase tracking-widest text-accent;
   }
 
   /* Buttons: tight padding, near-square corners. .btn is the filled
